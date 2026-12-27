@@ -14,6 +14,110 @@
 
   const body = document.body;
 
+  function startFaviconAnimation() {
+    const favicon = $("#site-favicon");
+
+    if (!favicon) return;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 64;
+    canvas.height = 64;
+
+    const context = canvas.getContext("2d");
+
+    if (!context) return;
+
+    let lastFrame = 0;
+
+    function renderFavicon(timestamp) {
+      if (!document.hidden && timestamp - lastFrame >= 42) {
+        lastFrame = timestamp;
+
+        const styles = window.getComputedStyle(body);
+        const background =
+          styles.getPropertyValue("--surface").trim() || "#121d18";
+        const accent =
+          styles.getPropertyValue("--accent").trim() || "#65dba9";
+        const text =
+          styles.getPropertyValue("--text").trim() || "#e7eee9";
+        const pulse = .5 + .5 * Math.sin(timestamp * .006);
+
+        context.clearRect(0, 0, 64, 64);
+        context.beginPath();
+        context.arc(32, 32, 30, 0, Math.PI * 2);
+        context.fillStyle = background;
+        context.fill();
+
+        context.beginPath();
+        context.arc(32, 32, 24, 0, Math.PI * 2);
+        context.lineWidth = 2;
+        context.strokeStyle = accent;
+        context.globalAlpha = .25;
+        context.stroke();
+
+        context.beginPath();
+        context.setLineDash([3, 7]);
+        context.lineDashOffset = -timestamp * .025;
+        context.arc(32, 32, 24, 0, Math.PI * 2);
+        context.lineWidth = 2;
+        context.globalAlpha = .85;
+        context.stroke();
+        context.setLineDash([]);
+        context.globalAlpha = 1;
+
+        const packetAngle = timestamp * .0016 - Math.PI / 2;
+        context.beginPath();
+        context.arc(
+          32 + Math.cos(packetAngle) * 24,
+          32 + Math.sin(packetAngle) * 24,
+          3 + pulse,
+          0,
+          Math.PI * 2
+        );
+        context.fillStyle = accent;
+        context.shadowColor = accent;
+        context.shadowBlur = 5 + pulse * 3;
+        context.fill();
+        context.shadowBlur = 0;
+
+        context.beginPath();
+        context.moveTo(12, 39);
+        context.lineTo(15, 33);
+        context.quadraticCurveTo(16, 30, 20, 30);
+        context.lineTo(24, 30);
+        context.lineTo(29, 23);
+        context.quadraticCurveTo(30, 22, 33, 22);
+        context.lineTo(40, 22);
+        context.quadraticCurveTo(42, 22, 44, 25);
+        context.lineTo(48, 33);
+        context.quadraticCurveTo(52, 34, 52, 38);
+        context.lineTo(52, 42);
+        context.lineTo(12, 42);
+        context.closePath();
+        context.fillStyle = text;
+        context.fill();
+
+        [22, 42].forEach(x => {
+          context.beginPath();
+          context.arc(x, 42, 4, 0, Math.PI * 2);
+          context.fillStyle = background;
+          context.fill();
+          context.lineWidth = 2;
+          context.strokeStyle = accent;
+          context.stroke();
+        });
+
+        favicon.href = canvas.toDataURL("image/png");
+      }
+
+      window.requestAnimationFrame(renderFavicon);
+    }
+
+    window.requestAnimationFrame(renderFavicon);
+  }
+
+  startFaviconAnimation();
+
   /* =================================================
      1. ELEMENTS AND STATE
      ================================================= */

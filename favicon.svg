@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="#121d18" stroke="#65dba9" stroke-width="2"/>
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#65dba9" stroke-opacity=".42" stroke-width="2" stroke-dasharray="3 7">
+    <animateTransform attributeName="transform" type="rotate" from="0 32 32" to="360 32 32" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <path d="M12 39l3-6q1-3 5-3h4l5-7q1-1 4-1h7q2 0 4 3l4 8q4 1 4 5v4H12z" fill="#e7eee9"/>
+  <circle cx="22" cy="42" r="4" fill="#121d18" stroke="#65dba9" stroke-width="2"/>
+  <circle cx="42" cy="42" r="4" fill="#121d18" stroke="#65dba9" stroke-width="2"/>
+  <circle cx="32" cy="8" r="3" fill="#65dba9">
+    <animate attributeName="opacity" values="1;.45;1" dur="1.1s" repeatCount="indefinite"/>
+  </circle>
+</svg>
