@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101714">
+    <meta name="description"
+        content="Meghadri Koley — Automotive Telematics, Embedded Systems, Vehicle Networking and Automation Engineer.">
+    <title>Meghadri Koley | Automotive Systems Engineer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script>
+        (() => {
+            try {
+                const theme = localStorage.getItem("mk-theme");
+                const accent = localStorage.getItem("mk-accent");
+
+                document.documentElement.dataset.theme =
+                    ["dark", "light"].includes(theme) ? theme : "dark";
+
+                document.documentElement.dataset.accent =
+                    ["mint", "blue", "amber", "violet"].includes(accent)
+                        ? accent
+                        : "mint";
+            } catch (error) {
+                document.documentElement.dataset.theme = "dark";
+                document.documentElement.dataset.accent = "mint";
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+
+
+<body data-theme="dark" data-accent="mint" data-stage="intro">
+
+    <div class="accent-transition" id="accent-transition" aria-hidden="true">
+        <div class="transition-atmosphere"></div>
+
+        <div class="transition-car-wrap">
+            <svg class="transition-car" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+                    <clipPath id="transitionLeftGrilleClip">
+                        <path d="M365 286 Q400 278 435 286 L432 382 Q431 394 415 396 L386 396 Q370 394 368 382 Z" />
+                    </clipPath>
+                    <clipPath id="transitionRightGrilleClip">
+                        <path d="M535 286 Q500 278 465 286 L468 382 Q469 394 485 396 L514 396 Q530 394 532 382 Z" />
+                    </clipPath>
+
+                    <radialGradient id="transitionHeadlightAura">
+                        <stop offset="0%" stop-color="var(--accent)" stop-opacity=".34" />
+                        <stop offset="48%" stop-color="var(--accent)" stop-opacity=".14" />
+                        <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+                    </radialGradient>
+                </defs>
+
+                <!-- Minimal neon outline, using the portfolio accent. -->
+                <path d="M145 352 Q143 318 169 296 L203 279 L257 250
+                        Q278 233 294 204 L320 164 Q336 145 374 145
+                        L526 145 Q564 145 580 164 L606 204 Q622 233 643 250
+                        L697 279 L731 296 Q757 318 755 352 L768 401
+                        Q772 425 747 435 Q450 457 153 435 Q128 425 132 401 Z"
+                    fill="#030405" stroke="var(--accent)" stroke-width="3.5"
+                    stroke-linejoin="round" />
+
+                <!-- Roofline and windscreen. -->
+                <path d="M243 255 Q276 226 305 187 L323 162
+                        Q338 146 374 146 H526 Q562 146 577 162
+                        L595 187 Q624 226 657 255"
+                    fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+                <path d="M294 249 Q317 197 346 176 Q450 158 554 176
+                        Q583 197 606 249"
+                    fill="none" stroke="var(--accent)" stroke-opacity=".78"
+                    stroke-width="2.5" stroke-linecap="round" />
+                <path d="M344 177 Q450 190 556 177"
+                    fill="none" stroke="var(--accent)" stroke-opacity=".42" stroke-width="2" />
+
+                <!-- Sculpted hood creases and front fender lines. -->
+                <path d="M206 280 Q281 255 355 253 M694 280 Q619 255 545 253"
+                    fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M245 276 Q287 265 321 267 M655 276 Q613 265 579 267"
+                    fill="none" stroke="var(--accent)" stroke-opacity=".65" stroke-width="1.8" />
+                <path d="M142 352 Q157 327 181 319 M758 352 Q743 327 719 319"
+                    fill="none" stroke="var(--accent)" stroke-width="2.5" />
+
+                <!-- Side mirrors. -->
+                <path d="M205 284 L165 268 Q148 266 149 282 Q150 294 176 298 L207 291 Z"
+                    fill="#030405" stroke="var(--accent)" stroke-width="2.5" />
+                <path d="M695 284 L735 268 Q752 266 751 282 Q750 294 724 298 L693 291 Z"
+                    fill="#030405" stroke="var(--accent)" stroke-width="2.5" />
+
+                <!-- Twin swept headlamp housings and projector details. -->
+                <path d="M163 300 Q183 282 222 282 L276 289
+                        Q290 291 297 303 L281 319 Q229 314 178 324
+                        Q163 320 160 309 Z"
+                    fill="#030405" stroke="var(--accent)" stroke-width="3" />
+                <path d="M737 300 Q717 282 678 282 L624 289
+                        Q610 291 603 303 L619 319 Q671 314 722 324
+                        Q737 320 740 309 Z"
+                    fill="#030405" stroke="var(--accent)" stroke-width="3" />
+                <g fill="none" stroke="var(--accent)" stroke-width="2.5">
+                    <ellipse cx="190" cy="302" rx="10" ry="8" />
+                    <ellipse cx="218" cy="302" rx="10" ry="8" />
+                    <ellipse cx="246" cy="303" rx="9" ry="7" />
+                    <ellipse cx="710" cy="302" rx="10" ry="8" />
+                    <ellipse cx="682" cy="302" rx="10" ry="8" />
+                    <ellipse cx="654" cy="303" rx="9" ry="7" />
+                </g>
+                <path class="headlight-led" d="M169 295 Q213 279 267 291"
+                    fill="none" stroke="#f2fff8" stroke-width="3.5" />
+                <path class="headlight-led" d="M731 295 Q687 279 633 291"
+                    fill="none" stroke="#f2fff8" stroke-width="3.5" />
+
+                <!-- Signature twin vertical grille openings. -->
+                <path d="M365 286 Q400 278 435 286 L432 378
+                        Q431 394 415 396 L386 396 Q370 394 368 378 Z"
+                    fill="#020304" stroke="var(--accent)" stroke-width="3.5" />
+                <path d="M535 286 Q500 278 465 286 L468 378
+                        Q469 394 485 396 L514 396 Q530 394 532 378 Z"
+                    fill="#020304" stroke="var(--accent)" stroke-width="3.5" />
+                <g clip-path="url(#transitionLeftGrilleClip)" fill="none"
+                    stroke="var(--accent)" stroke-opacity=".82" stroke-width="2">
+                    <path d="M360 301 H440 M360 316 H440 M360 331 H440
+                        M360 346 H440 M360 361 H440 M360 376 H440" />
+                </g>
+                <g clip-path="url(#transitionRightGrilleClip)" fill="none"
+                    stroke="var(--accent)" stroke-opacity=".82" stroke-width="2">
+                    <path d="M460 301 H540 M460 316 H540 M460 331 H540
+                        M460 346 H540 M460 361 H540 M460 376 H540" />
+                </g>
+
+                <!-- Lower bumper, corner intakes and front splitter. -->
+                <path d="M158 326 Q173 353 202 368 Q232 385 273 389
+                        M742 326 Q727 353 698 368 Q668 385 627 389"
+                    fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M216 346 L300 338 L286 391 L232 408 L202 382 Z"
+                    fill="#030405" stroke="var(--accent)" stroke-width="2.5" />
+                <path d="M684 346 L600 338 L614 391 L668 408 L698 382 Z"
+                    fill="#030405" stroke="var(--accent)" stroke-width="2.5" />
+                <g fill="none" stroke="var(--accent)" stroke-opacity=".8" stroke-width="2">
+                    <path d="M229 360 L292 352 M225 374 L289 366 M220 388 L285 380" />
+                    <path d="M671 360 L608 352 M675 374 L611 366 M680 388 L615 380" />
+                </g>
+                <path d="M213 411 Q450 429 687 411 Q650 438 450 442
+                        Q250 438 213 411 Z"
+                    fill="#020304" stroke="var(--accent)" stroke-width="2.5" />
+                <path d="M161 424 Q450 450 739 424"
+                    fill="none" stroke="var(--accent)" stroke-opacity=".9" stroke-width="3" />
+
+                <!-- Layered projector glow follows the headlamp signatures. -->
+                <g class="headlight-glow">
+                    <ellipse cx="218" cy="302" rx="62" ry="34" fill="url(#transitionHeadlightAura)" />
+                    <ellipse cx="682" cy="302" rx="62" ry="34" fill="url(#transitionHeadlightAura)" />
+                    <path d="M169 295 Q213 279 267 291 M731 295 Q687 279 633 291"
+                        fill="none" stroke="var(--accent)" stroke-width="22"
+                        stroke-opacity=".13" stroke-linecap="round" />
+                    <path d="M169 295 Q213 279 267 291 M731 295 Q687 279 633 291"
+                        fill="none" stroke="var(--accent)" stroke-width="10"
+                        stroke-opacity=".32" stroke-linecap="round" />
+                    <path d="M169 295 Q213 279 267 291 M731 295 Q687 279 633 291"
+                        fill="none" stroke="var(--accent)" stroke-width="3"
+                        stroke-linecap="round" />
+                    <path d="M169 295 Q213 279 267 291 M731 295 Q687 279 633 291"
+                        fill="none" stroke="#f2fff8" stroke-width="2"
+                        stroke-linecap="round" />
+                </g>
+            </svg>
+        </div>
+
+        <div class="transition-label">
+            MK AUTOMOTIVE SYSTEMS · INITIALISING
+        </div>
+    </div>
+
+    <!-- Ambient background -->
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="page-grid"></div>
+
+    <!-- KERNEL / SOC BOOT -->
+    <section class="boot-screen" id="boot-screen" aria-hidden="true">
+        <div class="boot-shell">
+            <div class="boot-header">
+                <div class="boot-logo">M K</div>
+                <div>
+                    <span class="boot-name">MK SYSTEMS INTERFACE</span>
+                    <small>PORTFOLIO KERNEL / BUILD 2026.12</small>
+                </div>
+                <span class="boot-badge"><i></i> INITIALISING</span>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-system-info">
+                <span>MK-CORE [x86_64]</span>
+                <span>SECURE BOOT: ENABLED</span>
+                <span>PROFILE: AUTOMOTIVE SYSTEMS</span>
+            </div>
+
+            <div class="boot-output" id="boot-output" aria-live="polite"></div>
+
+            <div class="boot-progress-track">
+                <span id="boot-progress"></span>
+            </div>
+
+            <div class="boot-footer">
+                <span id="boot-stage">POWER ON SELF TEST</span>
+                <span id="boot-percent">00%</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FIRST VISIT / PERSONALISATION PANEL -->
+    <section class="welcome-screen" id="welcome-screen" aria-modal="true" role="dialog" aria-labelledby="welcome-title" aria-hidden="true">
+
+        <div class="welcome-card">
+
+            <div class="welcome-topline">
+                <span class="brand-mark">MK</span>
+                <span class="mono">PERSONAL ENGINEERING PORTFOLIO</span>
+                <span class="welcome-status"><i></i> INTERFACE READY</span>
+            </div>
+
+            <div class="welcome-content">
+
+                <p class="eyebrow">WELCOME TO MY DIGITAL WORKSPACE</p>
+
+                <h1 id="welcome-title">
+                    Engineering beyond<br>
+                    <em>the dashboard.</em>
+                </h1>
+
+                <p class="welcome-description">
+                    Personalise your experience before exploring automotive
+                    telematics, embedded systems, vehicle networking and automation.
+                </p>
+
+                <!-- 01: DISPLAY MODE -->
+                <div class="preference-block">
+                    <div class="preference-heading">
+                        <span>01 / DISPLAY MODE</span>
+                        <span class="preference-hint">Choose your viewing mode</span>
+                    </div>
+
+                    <div class="choice-row" id="mode-choices">
+
+                        <button class="choice active" data-mode="dark" type="button" aria-pressed="true">
+                            <span class="mode-preview dark-preview"></span>
+                            <span>
+                                <b>Dark</b>
+                                <small>Graphite interface</small>
+                            </span>
+                            <i class="choice-check">✓</i>
+                        </button>
+
+                        <button class="choice" data-mode="light" type="button" aria-pressed="false">
+                            <span class="mode-preview light-preview"></span>
+                            <span>
+                                <b>Light</b>
+                                <small>Warm neutral interface</small>
+                            </span>
+                            <i class="choice-check">✓</i>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- 02: ACCENT -->
+                <div class="preference-block">
+                    <div class="preference-heading">
+                        <span>02 / ACCENT COLOUR</span>
+                        <span class="preference-hint">Choose your highlight</span>
+                    </div>
+
+                    <div class="accent-choices" id="accent-choices">
+
+                        <button class="accent-choice active" data-accent="mint" type="button" aria-pressed="true">
+                            <i></i><span>Mint</span>
+                        </button>
+
+                        <button class="accent-choice" data-accent="blue" type="button" aria-pressed="false">
+                            <i></i><span>Electric Blue</span>
+                        </button>
+
+                        <button class="accent-choice" data-accent="amber" type="button" aria-pressed="false">
+                            <i></i><span>Amber</span>
+                        </button>
+
+                        <button class="accent-choice" data-accent="violet" type="button" aria-pressed="false">
+                            <i></i><span>Violet</span>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- 03: VISITOR ROLE -->
+                <div class="preference-block">
+                    <div class="preference-heading">
+                        <span>03 / WHO ARE YOU?</span>
+                        <span class="preference-hint">Select your perspective</span>
+                    </div>
+
+                    <div class="choice-row role-choices" id="role-choices">
+
+                        <button class="choice active" data-role="engineer" type="button" aria-pressed="true">
+                            <span><b>Engineer</b>
+                                <small>Technical professional</small></span>
+                            <i class="choice-check">✓</i>
+                        </button>
+
+                        <button class="choice" data-role="recruiter" type="button" aria-pressed="false">
+                            <span><b>Recruiter / HR</b>
+                                <small>Talent acquisition</small></span>
+                            <i class="choice-check">✓</i>
+                        </button>
+
+                        <button class="choice" data-role="manager" type="button" aria-pressed="false">
+                            <span><b>Engineering Manager</b>
+                                <small>Technical leadership</small></span>
+                            <i class="choice-check">✓</i>
+                        </button>
+
+                        <button class="choice" data-role="enthusiast" type="button" aria-pressed="false">
+                            <span><b>Automotive Enthusiast</b>
+                                <small>Vehicle technology</small></span>
+                            <i class="choice-check">✓</i>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- 04: EXPLORATION INTEREST -->
+                <div class="preference-block">
+                    <div class="preference-heading">
+                        <span>04 / WHAT WOULD YOU LIKE TO EXPLORE?</span>
+                        <span class="preference-hint">Choose a starting point</span>
+                    </div>
+
+                    <div class="choice-row explore-choices" id="explore-choices">
+
+                        <button class="choice active" data-explore="telematics" type="button" aria-pressed="true">
+                            <span><b>Automotive Telematics</b>
+                                <small>Embedded systems</small></span>
+                            <i class="choice-check">✓</i>
+                        </button>
+
+                        <button class="choice" data-explore="networking" type="button" aria-pressed="false">
+                            <span><b>Vehicle Networking</b>
+                                <small>Communication architecture</small></span>
+                            <i class="choice-check">✓</i>
+                        </button>
+
+                        <button class="choice" data-explore="automation" type="button" aria-pressed="false">
+                            <span><b>Automation</b>
+                                <small>Framework development</small></span>
+                            <i class="choice-check">✓</i>
+                        </button>
+
+                        <button class="choice" data-explore="experience" type="button" aria-pressed="false">
+                            <span><b>Professional Experience</b>
+                                <small>Projects and contributions</small></span>
+                            <i class="choice-check">✓</i>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- PERSONALIZED MESSAGE -->
+                <div class="personalized-welcome" aria-live="polite">
+                    <span class="personalized-label">YOUR EXPERIENCE</span>
+                    <p id="personalized-message">
+                        Let's explore the engineering behind connected vehicles.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="welcome-footer">
+                <div class="welcome-footer-summary">
+                    <span>STARTING VIEW</span>
+                    <b id="welcome-start-summary">Hero first · see the full portfolio.</b>
+                </div>
+
+                <button class="enter-button" id="enter-portfolio" type="button">
+                    Continue to portfolio <span>↗</span>
+                </button>
+
+                <p class="welcome-footnote">
+                    YOUR PREFERENCES WILL BE SAVED ON THIS DEVICE.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SITE HEADER -->
+    <header class="site-header">
+        <a class="identity" href="#home" aria-label="Meghadri Koley home">
+            <span class="identity-mark">MK</span>
+            <span class="identity-copy">
+                <b>MEGHADRI KOLEY</b>
+                <small>AUTOMOTIVE SYSTEMS / ENGINEERING</small>
+            </span>
+        </a>
+
+        <nav class="main-nav" id="main-nav">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#toolkit">Toolkit</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button class="header-theme" id="header-theme" type="button" aria-label="Toggle theme"
+                title="Toggle light and dark mode">
+                ◐
+            </button>
+
+            <button class="header-accent" id="header-accent" type="button" aria-label="Change accent colour"
+                title="Change accent colour">
+                ◉
+            </button>
+
+            <button class="header-menu" id="header-menu" type="button" aria-label="Open navigation"
+                aria-expanded="false" aria-controls="main-nav">
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+    <main id="home">
+
+        <!-- HERO -->
+        <section class="hero section-shell" id="about">
+            <div class="hero-copy">
+                <div class="eyebrow">
+                    <span class="pulse-dot"></span>
+                    AUTOMOTIVE TELEMATICS · EMBEDDED · AUTOMATION
+                </div>
+
+                <p class="hero-intro mono">HELLO, I'M MEGHADRI KOLEY.</p>
+
+                <h1>
+                    I work where<br>
+                    <em>vehicles</em> meet<br>
+                    <span class="hero-outline">technology.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Automotive software engineer at Sasken Technologies,
+                    working across telematics control units, in-vehicle
+                    communication, embedded platforms and system-level validation.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#experience">Explore my journey <span>↗</span></a>
+                    <a class="button button-quiet" href="#work">Engineering work <span>→</span></a>
+                </div>
+
+                <div class="hero-availability">
+                    <span class="availability-dot"></span>
+                    <span>TELEMATICS / VEHICLE NETWORKS / AUTOMATION</span>
+                </div>
+            </div>
+
+            <!-- VEHICLE VISUAL -->
+            <div class="vehicle-column">
+                <div class="vehicle-window">
+                    <div class="vehicle-window-header">
+                        <span>VEHICLE SYSTEMS / 01</span>
+                        <span class="live-indicator"><i></i> ARCHITECTURE VIEW</span>
+                    </div>
+
+                    <div class="vehicle-stage">
+                        <div class="vehicle-grid"></div>
+
+                        <svg class="vehicle-svg" viewBox="0 0 900 500" role="img"
+                            aria-label="Technical X-ray illustration of an ICE sedan showing TCU, IVI, Secure Gateway, BCM, ECM, HVAC and CAN, Ethernet and USB connections">
+                            <defs>
+                                <linearGradient id="carShell" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="var(--accent)" stop-opacity=".3" />
+                                    <stop offset=".48" stop-color="var(--accent)" stop-opacity=".055" />
+                                    <stop offset="1" stop-color="var(--accent)" stop-opacity=".2" />
+                                </linearGradient>
+                                <linearGradient id="carGlass" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="var(--accent-2)" stop-opacity=".3" />
+                                    <stop offset="1" stop-color="var(--accent)" stop-opacity=".07" />
+                                </linearGradient>
+                                <filter id="carGlow">
+                                    <feGaussianBlur stdDeviation="3" result="blur" />
+                                    <feMerge>
+                                        <feMergeNode in="blur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                            </defs>
+
+                            <ellipse cx="455" cy="393" rx="345" ry="30" class="car-shadow" />
+
+                            <g class="car-model">
+                                <path class="car-body"
+                                    d="M94 309 Q104 292 129 284 L232 259 L291 215
+                                        Q318 190 344 177 Q373 161 415 158 L531 158
+                                        Q578 159 613 187 L700 254 L784 274
+                                        Q813 279 827 301 L835 316 L823 334 L759 344
+                                        C749 300 721 278 681 278 C639 278 609 307 599 351
+                                        L343 356 C336 309 305 282 257 282
+                                        C210 282 178 313 169 357 L119 350
+                                        Q96 346 91 330 Z" />
+                                <path class="car-body-line"
+                                    d="M101 307 Q113 290 146 282 L237 260
+                                        M302 211 Q347 168 415 165 L531 165
+                                        Q576 166 608 192 L697 258 L779 277
+                                        M828 307 L813 326 L756 337
+                                        M598 345 L345 350 M169 350 L122 344" />
+
+                                <path class="car-glass"
+                                    d="M272 247 L322 210 Q354 181 394 178 L459 178 L458 247 Z" />
+                                <path class="car-glass"
+                                    d="M483 178 L530 178 Q578 179 608 204 L662 247 L484 247 Z" />
+                                <path class="car-detail"
+                                    d="M470 171 L472 252 M272 252 L665 252
+                                        M476 258 L474 341 M593 259 L598 341
+                                        M339 282 L365 279 M530 278 L554 281
+                                        M174 357 Q183 307 220 287 M758 344 Q747 296 710 281" />
+
+                                <path class="car-highlight"
+                                    d="M112 306 Q193 279 274 269 M612 263 Q706 264 814 291" />
+                                <path class="car-mirror"
+                                    d="M618 219 Q634 211 652 216 L662 224 L645 232 L625 229 Z" />
+                                <path class="car-handle" d="M519 276 L544 275 M560 273 L582 272" />
+                                <path class="car-light"
+                                    d="M105 296 L146 288 L169 295 L157 304 L107 306
+                                        M773 278 L807 288 L821 299 L780 294" />
+
+                                <g class="car-wheel">
+                                    <circle cx="256" cy="350" r="62" />
+                                    <circle cx="256" cy="350" r="43" />
+                                    <circle cx="256" cy="350" r="32" />
+                                    <circle cx="256" cy="350" r="7" />
+                                    <path d="M256 318V382 M224 350H288 M233 327L279 373 M279 327L233 373
+                                        M240 319L272 381 M225 334L287 366" />
+                                    <circle class="wheel-hub" cx="256" cy="350" r="4" />
+                                </g>
+                                <g class="car-wheel">
+                                    <circle cx="680" cy="350" r="62" />
+                                    <circle cx="680" cy="350" r="43" />
+                                    <circle cx="680" cy="350" r="32" />
+                                    <circle cx="680" cy="350" r="7" />
+                                    <path d="M680 318V382 M648 350H712 M657 327L703 373 M703 327L657 373
+                                        M664 319L696 381 M649 334L711 366" />
+                                    <circle class="wheel-hub" cx="680" cy="350" r="4" />
+                                </g>
+
+                                <!-- ECU modules -->
+                                <g class="ecu ecu-tcu">
+                                    <rect x="365" y="247" width="86" height="44" rx="5" />
+                                    <text x="408" y="265">TCU</text><text class="ecu-sub" x="408" y="279">MAIN</text>
+                                </g>
+                                <g class="ecu ecu-ivi">
+                                    <rect x="515" y="225" width="76" height="39" rx="5" />
+                                    <text x="553" y="242">IVI</text><text class="ecu-sub" x="553" y="255">HEAD
+                                        UNIT</text>
+                                </g>
+                                <g class="ecu ecu-sgw">
+                                    <rect x="435" y="302" width="94" height="37" rx="5" />
+                                    <text x="482" y="318">SGW</text><text class="ecu-sub" x="482" y="331">TOKEN
+                                        AUTH</text>
+                                </g>
+                                <g class="ecu ecu-bcm">
+                                    <rect x="232" y="270" width="68" height="34" rx="5" />
+                                    <text x="266" y="291">BCM</text>
+                                </g>
+                                <g class="ecu ecu-ecm">
+                                    <rect x="590" y="278" width="68" height="34" rx="5" />
+                                    <text x="624" y="299">ECM</text>
+                                </g>
+                                <g class="ecu ecu-hvac">
+                                    <rect x="470" y="177" width="68" height="32" rx="5" />
+                                    <text x="504" y="197">HVAC</text>
+                                </g>
+
+                                <!-- Logical network paths -->
+                                <path class="network-bus can-bus"
+                                    d="M266 287 L335 287 L365 269 L435 320 L590 295 L624 295" />
+                                <path class="network-bus ethernet-bus" d="M408 247 L408 229 L470 193 L515 244" />
+                                <path class="network-bus usb-bus" d="M451 260 L485 260 L515 244" />
+                                <path class="network-bus auth-bus" d="M553 264 L553 286 L529 320" />
+
+                                <g class="network-text">
+                                    <text x="315" y="309">CAN</text>
+                                    <text x="424" y="222">ETHERNET</text>
+                                    <text x="469" y="251">USB</text>
+                                    <text x="550" y="350">SECURE ACCESS PATH</text>
+                                </g>
+
+                                <!-- Animated packets -->
+                                <circle class="data-packet packet-one" r="5">
+                                    <animateMotion dur="4s" repeatCount="indefinite"
+                                        path="M266 287 L335 287 L365 269 L435 320 L590 295 L624 295" />
+                                </circle>
+                                <circle class="data-packet packet-two" r="4">
+                                    <animateMotion dur="3.2s" repeatCount="indefinite"
+                                        path="M408 247 L408 229 L470 193 L515 244" />
+                                </circle>
+                                <circle class="data-packet packet-three" r="4">
+                                    <animateMotion dur="2.5s" repeatCount="indefinite"
+                                        path="M451 260 L485 260 L515 244" />
+                                </circle>
+                            </g>
+
+                            <g class="vehicle-callout">
+                                <path d="M408 246 L370 105 L280 105" />
+                                <circle cx="408" cy="246" r="3" />
+                                <text x="274" y="99" text-anchor="end">TELEMATICS CONTROL UNIT</text>
+                            </g>
+                            <g class="vehicle-callout">
+                                <path d="M553 225 L590 90 L704 90" />
+                                <circle cx="553" cy="225" r="3" />
+                                <text x="710" y="94">INFOTAINMENT / IVI</text>
+                            </g>
+                            <g class="vehicle-callout">
+                                <path d="M482 339 L482 425 L600 425" />
+                                <circle cx="482" cy="339" r="3" />
+                                <text x="607" y="429">SECURE GATEWAY</text>
+                            </g>
+                        </svg>
+
+                        <div class="vehicle-scan"></div>
+                        <div class="vehicle-stage-caption">
+                            <span>ICE SEDAN / FUNCTIONAL VIEW</span>
+                            <span>CONCEPTUAL NETWORK TOPOLOGY</span>
+                        </div>
+                    </div>
+
+                    <div class="vehicle-legend">
+                        <span><i class="legend-can"></i> CAN / CAN FD</span>
+                        <span><i class="legend-eth"></i> ETHERNET</span>
+                        <span><i class="legend-usb"></i> USB</span>
+                        <span><i class="legend-auth"></i> SGW AUTH</span>
+                    </div>
+                </div>
+
+                <div class="vehicle-footnote mono">
+                    <span>FIG. 01</span>
+                    <span>CONNECTED VEHICLE / ICE PLATFORM</span>
+                    <span>LIVE SIGNAL VISUALISATION</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK PROFILE STRIP -->
+        <section class="profile-strip section-shell">
+            <div class="profile-item">
+                <span class="profile-index">01</span>
+                <div><b>TCU / NAD</b><small>Telematics systems</small></div>
+            </div>
+            <div class="profile-item">
+                <span class="profile-index">02</span>
+                <div><b>CAN / ETHERNET</b><small>Vehicle networking</small></div>
+            </div>
+            <div class="profile-item">
+                <span class="profile-index">03</span>
+                <div><b>LINUX / RTOS</b><small>Embedded platforms</small></div>
+            </div>
+            <div class="profile-item">
+                <span class="profile-index">04</span>
+                <div><b>PYTHON</b><small>Automation engineering</small></div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section-shell section-block about-section">
+            <div class="section-label">
+                <span>01 / PROFILE</span>
+                <span>THE ENGINEER BEHIND THE SYSTEMS</span>
+            </div>
+
+            <div class="about-grid">
+                <h2>Curious about<br>what happens<br><em>under the hood.</em></h2>
+                <div class="about-copy">
+                    <p class="about-lead">
+                        I work across the layers that make a connected vehicle function —
+                        from embedded platforms and communication networks to
+                        telematics services and validation.
+                    </p>
+                    <p>
+                        My experience spans TCU and IVI environments, vehicle
+                        communication, diagnostics, connectivity testing and
+                        automation. I enjoy understanding how individual ECUs,
+                        interfaces and services come together as one vehicle system.
+                    </p>
+                    <p>
+                        I’m particularly interested in moving deeper into system
+                        engineering, automation framework development and the
+                        software foundations of connected vehicles.
+                    </p>
+                    <div class="about-signature">
+                        <span class="signature-mark">MK</span>
+                        <span><b>MEGHADRI KOLEY</b><small>SOFTWARE ENGINEER · SASKEN TECHNOLOGIES</small></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE + EDUCATION -->
+        <section class="section-shell section-block" id="experience">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">02 / PROFESSIONAL JOURNEY</div>
+                    <h2>Learning. Building.<br><em>Engineering forward.</em></h2>
+                </div>
+                <p>
+                    My journey from computer science fundamentals to automotive
+                    software and connected vehicle systems.
+                </p>
+            </div>
+
+            <div class="journey-grid">
+                <div class="journey-main">
+                    <div class="journey-heading"><span>PROFESSIONAL EXPERIENCE</span><i></i></div>
+
+                    <article class="journey-entry current">
+                        <div class="journey-marker"><i></i></div>
+                        <div class="journey-content">
+                            <div class="journey-meta">
+                                <span class="journey-date">2024 — PRESENT</span>
+                                <span class="journey-status">CURRENT ROLE</span>
+                            </div>
+                            <h3>Sasken Technologies</h3>
+                            <p class="journey-role">Software Engineer · Automotive Telematics</p>
+                            <p>
+                                Working on automotive telematics and in-vehicle system
+                                validation, with exposure to TCU, IVI, connectivity,
+                                vehicle networking, diagnostics and automation.
+                            </p>
+                            <div class="journey-highlights">
+                                <span>TCU / NAD</span><span>IVI INTEGRATION</span>
+                                <span>CAN / ETHERNET</span><span>UDS</span>
+                                <span>PYTHON AUTOMATION</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="journey-entry">
+                        <div class="journey-marker"><i></i></div>
+                        <div class="journey-content">
+                            <div class="journey-meta"><span class="journey-date">2024</span><span>FOUNDATION</span>
+                            </div>
+                            <h3>Early engineering training</h3>
+                            <p class="journey-role">Linux · Python · Application Development</p>
+                            <p>
+                                Built foundational skills in Linux, Python programming,
+                                application development and software engineering practices.
+                            </p>
+                            <div class="journey-highlights">
+                                <span>LINUX</span><span>PYTHON</span><span>SOFTWARE DEVELOPMENT</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <aside class="education-card">
+                    <div class="journey-heading"><span>EDUCATION</span><i></i></div>
+                    <div class="education-icon">∑</div>
+                    <span class="education-date">2020 — 2024</span>
+                    <h3>B.Tech in Computer Science & Engineering</h3>
+                    <p class="education-institution">Techno Main Salt Lake (TMSL)</p>
+                    <p class="education-description">
+                        Academic foundation in computer science, programming,
+                        software systems and problem-solving.
+                    </p>
+                    <div class="education-footer">
+                        <span>UNDERGRADUATE</span><span>INDIA</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ENGINEERING TOOLKIT -->
+        <section class="section-shell section-block toolkit-section" id="toolkit">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">03 / ENGINEERING TOOLKIT</div>
+                    <h2>Tools are useful.<br><em>Systems thinking matters.</em></h2>
+                </div>
+                <p>
+                    A practical toolkit spanning vehicle communication,
+                    telematics, embedded environments and test automation.
+                </p>
+            </div>
+
+            <div class="toolkit-grid">
+                <article class="toolkit-card toolkit-featured">
+                    <div class="toolkit-card-top">
+                        <span class="toolkit-number">01</span><span class="toolkit-category">VEHICLE NETWORKS</span>
+                        <span class="toolkit-symbol">⌁</span>
+                    </div>
+                    <h3>Communication<br>protocols</h3>
+                    <p>Understanding how ECUs exchange data and how communication paths are validated.</p>
+                    <div class="toolkit-tags">
+                        <span>CAN</span><span>CAN FD</span><span>ISO-TP</span>
+                        <span>UDS</span><span>Automotive Ethernet</span><span>SOME/IP</span>
+                        <span>TCP/IP</span><span>MQTT</span>
+                    </div>
+                    <div class="toolkit-card-bottom"><span>NETWORK LAYER</span><span>01 / 04</span></div>
+                </article>
+
+                <article class="toolkit-card">
+                    <div class="toolkit-card-top">
+                        <span class="toolkit-number">02</span><span class="toolkit-category">CONNECTED VEHICLES</span>
+                        <span class="toolkit-symbol">⌘</span>
+                    </div>
+                    <h3>Telematics &<br>connectivity</h3>
+                    <p>TCU-focused services, modem integration and connected vehicle behaviour.</p>
+                    <div class="toolkit-tags">
+                        <span>TCU / NAD</span><span>Modems</span><span>GNSS</span>
+                        <span>eCall</span><span>FOTA</span><span>HTTP Proxy</span>
+                        <span>Remote Services</span><span>Diagnostics</span>
+                    </div>
+                    <div class="toolkit-card-bottom"><span>CONNECTIVITY DOMAIN</span><span>02 / 04</span></div>
+                </article>
+
+                <article class="toolkit-card">
+                    <div class="toolkit-card-top">
+                        <span class="toolkit-number">03</span><span class="toolkit-category">PLATFORMS</span>
+                        <span class="toolkit-symbol">▣</span>
+                    </div>
+                    <h3>Embedded<br>environments</h3>
+                    <p>Working with target platforms, interfaces, logs and system-level behaviour.</p>
+                    <div class="toolkit-tags">
+                        <span>Linux</span><span>RTOS Concepts</span><span>Android / IVI</span>
+                        <span>ADB</span><span>Serial Debugging</span><span>Log Analysis</span>
+                    </div>
+                    <div class="toolkit-card-bottom"><span>PLATFORM DOMAIN</span><span>03 / 04</span></div>
+                </article>
+
+                <article class="toolkit-card">
+                    <div class="toolkit-card-top">
+                        <span class="toolkit-number">04</span><span class="toolkit-category">QUALITY ENGINEERING</span>
+                        <span class="toolkit-symbol">⌘</span>
+                    </div>
+                    <h3>Automation &<br>validation</h3>
+                    <p>Creating repeatable test workflows and supporting system-level verification.</p>
+                    <div class="toolkit-tags">
+                        <span>Python</span><span>Robot Framework</span><span>Selenium</span>
+                        <span>Appium</span><span>CANoe</span><span>CAPL</span>
+                        <span>Test Design</span><span>Debugging</span>
+                    </div>
+                    <div class="toolkit-card-bottom"><span>VALIDATION DOMAIN</span><span>04 / 04</span></div>
+                </article>
+            </div>
+
+            <div class="toolkit-note">
+                <span class="note-symbol">i</span>
+                <p>
+                    Technologies are grouped by engineering domain rather than
+                    assigned arbitrary proficiency percentages. The goal is to show
+                    where I apply them and how they connect.
+                </p>
+            </div>
+        </section>
+
+        <!-- SELECTED EXPERIENCE -->
+        <section class="section-shell section-block work-section" id="work">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">04 / SELECTED EXPERIENCE</div>
+                    <h2>Engineering problems.<br><em>Practical execution.</em></h2>
+                </div>
+                <p>
+                    Representative engineering areas based on my project exposure.
+                    Details are generalized to respect customer confidentiality.
+                </p>
+            </div>
+
+            <div class="project-stack">
+
+                <article class="project-card project-large">
+                    <div class="project-visual project-visual-tcu">
+                        <div class="visual-orbit orbit-one"></div>
+                        <div class="visual-orbit orbit-two"></div>
+                        <div class="visual-core">TCU</div>
+                        <span class="visual-node node-a">MODEM</span>
+                        <span class="visual-node node-b">GNSS</span>
+                        <span class="visual-node node-c">CLOUD</span>
+                        <span class="visual-node node-d">VEHICLE</span>
+                        <span class="visual-line line-a"></span>
+                        <span class="visual-line line-b"></span>
+                        <span class="visual-line line-c"></span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta"><span>01 / CONNECTIVITY</span><span>TCU SYSTEMS</span></div>
+                        <h3>Telematics system validation</h3>
+                        <p>
+                            Validation across telematics functions and connected vehicle
+                            behaviour, including modem connectivity, GNSS-related
+                            functionality, remote services, diagnostic interactions
+                            and vehicle-side interfaces.
+                        </p>
+                        <div class="project-tags"><span>TCU /
+                                NAD</span><span>MODEM</span><span>GNSS</span><span>MQTT</span><span>FOTA</span><span>UDS</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-visual project-visual-network">
+                        <div class="network-node n1">TCU</div>
+                        <div class="network-node n2">IVI</div>
+                        <div class="network-node n3">SGW</div>
+                        <div class="network-node n4">ECU</div>
+                        <span class="network-edge e1"></span>
+                        <span class="network-edge e2"></span>
+                        <span class="network-edge e3"></span>
+                        <span class="network-edge e4"></span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta"><span>02 / NETWORKING</span><span>IN-VEHICLE</span></div>
+                        <h3>Vehicle communication & integration</h3>
+                        <p>
+                            Working with communication paths across vehicle domains,
+                            including CAN, Ethernet, SOME/IP, proxy communication and
+                            TCU–IVI integration scenarios.
+                        </p>
+                        <div class="project-tags">
+                            <span>CAN</span><span>ETHERNET</span><span>SOME/IP</span><span>USB</span><span>HTTP
+                                PROXY</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-visual project-visual-diagnostics">
+                        <div class="diag-terminal">
+                            <span>DIAGNOSTIC SESSION</span>
+                            <p><i>></i> UDS SESSION ACTIVE</p>
+                            <p><i>></i> REQUEST / RESPONSE</p>
+                            <p><i>></i> DTC ANALYSIS</p>
+                            <p><i>></i> VALIDATION COMPLETE</p>
+                            <b>PASS</b>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta"><span>03 / DIAGNOSTICS</span><span>VALIDATION</span></div>
+                        <h3>Diagnostics & ECU testing</h3>
+                        <p>
+                            System-level diagnostic validation involving UDS services,
+                            DID and DTC checks, ISO-TP communication analysis and
+                            log-based investigation.
+                        </p>
+                        <div class="project-tags"><span>UDS</span><span>ISO-TP</span><span>CANoe</span><span>DID /
+                                DTC</span><span>LOG ANALYSIS</span></div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-visual project-visual-automation">
+                        <div class="automation-window">
+                            <div class="automation-title"><i></i><i></i><i></i><span>TEST_AUTOMATION.PY</span></div>
+                            <div class="automation-code">
+                                <p><span>01</span> test_suite.start()</p>
+                                <p><span>02</span> ecu.connect()</p>
+                                <p><span>03</span> validate_response()</p>
+                                <p><span>04</span> report.generate()</p>
+                            </div>
+                            <div class="automation-result">EXECUTION COMPLETE <b>✓</b></div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta"><span>04 / AUTOMATION</span><span>TEST TOOLING</span></div>
+                        <h3>Automation & test workflows</h3>
+                        <p>
+                            Supporting repeatable validation through Python-based
+                            automation, test execution, script debugging, reporting
+                            and tool-assisted verification.
+                        </p>
+                        <div class="project-tags"><span>PYTHON</span><span>ROBOT
+                                FRAMEWORK</span><span>SELENIUM</span><span>APPIUM</span><span>CANOE</span></div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section-shell section-block contact-section" id="contact">
+            <div class="contact-heading">
+                <div class="eyebrow">05 / ESTABLISH CONNECTION</div>
+                <h2>Have a system<br>in mind? <em>Let's connect.</em></h2>
+                <p>
+                    Open to conversations around automotive telematics,
+                    embedded software, vehicle systems, system engineering
+                    and automation development.
+                </p>
+            </div>
+
+            <div class="secure-connection">
+
+                <div class="secure-connection-heading">
+                    <span class="eyebrow">MQTT / CONTACT HANDOFF</span>
+                    <h3 id="contact-flow-heading">Send a signal. <em>Start a conversation.</em></h3>
+                    <p>
+                        Choose a topic and preview a CONNECT → CONNACK → PUBLISH exchange.
+                        Nothing leaves this page unless you choose to open and send an email.
+                    </p>
+                </div>
+
+                <div class="contact-handshake" id="contact-handshake" data-step="ready"
+                    aria-labelledby="contact-flow-heading">
+                    <div class="handshake-topline">
+                        <span>LOCAL SESSION / MQTT</span>
+                        <span class="handshake-phase"><i></i><span id="handshake-phase">READY</span></span>
+                    </div>
+
+                    <div class="handshake-visual" aria-hidden="true">
+                        <div class="handshake-peer handshake-client">
+                            <span class="handshake-peer-label">CLIENT / YOU</span>
+                            <span class="handshake-node-icon">YOU</span>
+                            <b>Your message</b>
+                            <small>MQTT client</small>
+                        </div>
+
+                        <div class="handshake-channel">
+                            <span class="handshake-protocol">MQTT / LOCAL PREVIEW</span>
+                            <span class="handshake-track"><i class="handshake-packet"></i></span>
+                            <span class="handshake-topic-readout">
+                                <span>TOPIC</span>
+                                <code id="contact-topic-path">mk/contact/automotive-telematics</code>
+                            </span>
+                        </div>
+
+                        <div class="handshake-peer handshake-inbox">
+                            <span class="handshake-peer-label">DESTINATION / MK</span>
+                            <span class="handshake-node-icon">MK</span>
+                            <b>Contact inbox</b>
+                            <small>Email handoff</small>
+                        </div>
+                    </div>
+
+                    <ol class="handshake-steps" aria-label="MQTT handshake preview">
+                        <li data-handshake-step="connect"><span>01</span> CONNECT</li>
+                        <li data-handshake-step="connack"><span>02</span> CONNACK</li>
+                        <li data-handshake-step="publish"><span>03</span> PUBLISH</li>
+                    </ol>
+
+                    <div class="handshake-controls">
+                        <label class="handshake-topic">
+                            <span>MESSAGE TOPIC</span>
+                            <select id="contact-topic" name="contact-topic">
+                                <option value="telematics">Automotive telematics</option>
+                                <option value="embedded">Embedded software</option>
+                                <option value="automation">Automation &amp; testing</option>
+                                <option value="collaboration">Another engineering idea</option>
+                            </select>
+                        </label>
+
+                        <button class="handshake-trigger" id="contact-handshake-start" type="button"
+                            aria-describedby="contact-handshake-status">
+                            <span>Preview handshake</span><b>↗</b>
+                        </button>
+
+                        <a class="contact-primary" id="contact-email"
+                            href="mailto:meghadrikoley9@gmail.com">
+                            <span>Open email composer</span><b>↗</b>
+                        </a>
+                    </div>
+
+                    <div class="handshake-feedback">
+                        <i aria-hidden="true"></i>
+                        <p id="contact-handshake-status" role="status" aria-live="polite">
+                            Local preview only. No broker connection or message is made.
+                        </p>
+                    </div>
+
+                    <p class="handshake-disclaimer">SIMULATION ONLY / NO MQTT BROKER CONNECTION</p>
+                </div>
+
+            </div>
+
+            <div class="contact-console">
+                <div class="console-top">
+                    <span><i></i> MK-CONTACT / DIRECT LINE</span>
+                    <span>READY</span>
+                </div>
+                <div class="console-body">
+                    <p class="console-comment">/* A new engineering connection starts here */</p>
+                    <p><span class="console-prompt">MK@portfolio:~$</span> initiate_contact</p>
+                    <div class="console-output">
+                        <span>IDENTITY</span><b>MEGHADRI KOLEY</b>
+                        <span>DOMAIN</span><b>AUTOMOTIVE SYSTEMS</b>
+                        <span>STATUS</span><b class="console-online">OPEN TO CONNECT</b>
+                        <span>EMAIL</span>
+                        <a class="console-email" href="mailto:meghadrikoley9@gmail.com">
+                            meghadrikoley9@gmail.com
+                        </a>
+                    </div>
+
+                    <div class="contact-secondary">
+                        <a href="https://www.linkedin.com/in/meghadri-koley-165018203/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
+                        <a href="https://github.com/Meghadri-Koley" target="_blank" rel="noreferrer">GITHUB ↗</a>
+                    </div>
+                </div>
+                <div class="console-bottom">
+                    <span>END-TO-END CONNECTION</span>
+                    <span>MK / INDIA</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer section-shell">
+        <div>© <span id="current-year"></span> MEGHADRI KOLEY</div>
+        <div>BUILT WITH CURIOSITY & ENGINEERING</div>
+        <a href="#home">BACK TO TOP ↑</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
