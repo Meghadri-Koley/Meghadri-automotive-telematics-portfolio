@@ -2831,8 +2831,6 @@ body,
   display: grid;
   place-items: center;
 
-  perspective: 950px;
-  perspective-origin: center 48%;
   overflow: visible;
 }
 
@@ -2876,16 +2874,9 @@ body,
   display: block;
   width: 100%;
   height: auto;
-  max-width: 100%;
+  max-width: none;
 
   opacity: 0;
-  visibility: visible;
-
-  transform: translate3d(0, 42px, -90px) rotateX(6deg) scale(.5);
-  transform-origin: center center;
-  transform-style: preserve-3d;
-
-  will-change: transform, opacity;
 }
 
 .accent-transition.active .transition-car {
@@ -2941,7 +2932,7 @@ body,
 @keyframes transition-car-approach {
   0% {
     opacity: 0;
-    transform: translate3d(0, 42px, -90px) rotateX(6deg) scale(.5);
+    width: 50%;
   }
 
   8%,
@@ -2951,7 +2942,7 @@ body,
 
   100% {
     opacity: 0;
-    transform: translate3d(0, -7px, 230px) rotateX(0) scale(4.2);
+    width: 420%;
   }
 }
 
@@ -3520,7 +3511,7 @@ body,
     display: block;
 
     width: 100%;
-    max-width: 100%;
+    max-width: none;
     height: auto;
 
     margin: 0;
