@@ -150,29 +150,61 @@ a:focus-visible {
   background: var(--accent);
 }
 
-/* Minimal scrollbar: thumb only */
+/* Battery-gauge scrollbar */
 
 * {
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent) transparent;
+  scrollbar-width: auto;
 }
 
 *::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 12px;
+  height: 12px;
 }
 
 *::-webkit-scrollbar-track {
-  background: transparent;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 23px,
+      rgba(var(--accent-rgb), .24) 23px 24px
+    ),
+    var(--surface-2);
+  border: 2px solid var(--bg);
+  border-radius: 8px;
 }
 
 *::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border-radius: 20px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(var(--accent-rgb), .22) 0 1px,
+      transparent 1px 9px
+    ),
+    linear-gradient(180deg, var(--accent), var(--accent-2));
+  border: 2px solid var(--bg);
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), .28);
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-2);
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(var(--accent-rgb), .3) 0 1px,
+      transparent 1px 9px
+    ),
+    linear-gradient(180deg, var(--accent-2), var(--accent));
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--surface-2);
+  }
 }
 
 .section-shell {
@@ -2522,6 +2554,7 @@ html:has(body[data-stage="bootup"]) {
   overscroll-behavior: none;
 }
 
+html.lock-scroll,
 body[data-stage="configuration"],
 body[data-stage="bootup"],
 body.lock-scroll {
@@ -2714,22 +2747,6 @@ body[data-stage="bootup"] .site-footer {
 .boot-progress-track span {
   background: var(--accent);
   box-shadow: 0 0 12px var(--accent);
-}
-
-/* Theme-aware scrollbar */
-
-html,
-body,
-* {
-  scrollbar-color: var(--accent) transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background: var(--accent);
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-2);
 }
 
 /* Accent change control */

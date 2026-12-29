@@ -696,6 +696,8 @@
     const newAccent = nextAccent(oldAccent);
 
     accentChanging = true;
+    document.documentElement.classList.add("lock-scroll");
+    body.classList.add("lock-scroll");
 
     clearTransitionTimers();
 
@@ -714,6 +716,8 @@
     // End the transition.
     const finishTimer = window.setTimeout(() => {
       transition.classList.remove("active");
+      document.documentElement.classList.remove("lock-scroll");
+      body.classList.remove("lock-scroll");
       accentChanging = false;
     }, ACCENT_TRANSITION_DURATION);
 
