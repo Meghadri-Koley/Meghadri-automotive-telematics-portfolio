@@ -21,12 +21,20 @@
             try {
                 const theme = localStorage.getItem("mk-theme");
                 const accent = localStorage.getItem("mk-accent");
+                const fotaInstalled =
+                    localStorage.getItem("mk-fota-installed") === "true";
+                const availableAccents =
+                    ["mint", "blue", "amber", "violet"];
+
+                if (fotaInstalled) {
+                    availableAccents.push("burgundy");
+                }
 
                 document.documentElement.dataset.theme =
                     ["dark", "light"].includes(theme) ? theme : "dark";
 
                 document.documentElement.dataset.accent =
-                    ["mint", "blue", "amber", "violet"].includes(accent)
+                    availableAccents.includes(accent)
                         ? accent
                         : "mint";
             } catch (error) {
@@ -177,7 +185,7 @@
             </svg>
         </div>
 
-        <div class="transition-label">
+        <div class="transition-label" id="transition-label">
             MK AUTOMOTIVE SYSTEMS · INITIALISING
         </div>
     </div>
@@ -300,6 +308,11 @@
                             <i></i><span>Violet</span>
                         </button>
 
+                        <button class="accent-choice fota-accent" data-accent="burgundy" type="button"
+                            aria-pressed="false" hidden>
+                            <i></i><span>Burgundy / Cream</span>
+                        </button>
+
                     </div>
                 </div>
 
@@ -402,6 +415,90 @@
         </div>
     </section>
 
+    <dialog class="fota-dialog fota-offer" id="fota-offer" aria-labelledby="fota-offer-title">
+        <div class="fota-offer-panel">
+            <div class="fota-dialog-topline">
+                <span><i aria-hidden="true"></i> VEHICLE SOFTWARE / UPDATE AVAILABLE</span>
+                <span>CAMPAIGN 04.28</span>
+            </div>
+
+            <p class="eyebrow">CONNECTED INTERFACE PACKAGE</p>
+            <h2 id="fota-offer-title">A fresh cabin interface.<br><em>Ready to install.</em></h2>
+            <p class="fota-offer-copy">
+                This simulated FOTA update adds a Burgundy / Cream display theme
+                to the portfolio interface. The new palette will appear in your
+                accent choices after installation.
+            </p>
+
+            <div class="fota-package">
+                <span>PACKAGE</span><b>MK-HMI-04.28 / DEMO</b>
+                <span>DELIVERY</span><b>SIMULATED FOTA</b>
+                <span>VEHICLE CONNECTION</span><b>NONE / LOCAL PREVIEW</b>
+            </div>
+
+            <div class="fota-offer-actions">
+                <button class="fota-button fota-button-primary" id="fota-install" type="button">
+                    Install update <span>↗</span>
+                </button>
+                <button class="fota-button fota-button-quiet" id="fota-later" type="button">
+                    Ask later
+                </button>
+            </div>
+
+            <p class="fota-disclosure">
+                SIMULATION ONLY · NO VEHICLE, ECU OR NETWORK IS CONNECTED
+            </p>
+        </div>
+    </dialog>
+
+    <dialog class="fota-dialog fota-console" id="fota-console" aria-labelledby="fota-console-title">
+        <div class="fota-console-shell">
+            <div class="fota-dialog-topline">
+                <span><i aria-hidden="true"></i> UART / 115200 8-N-1</span>
+                <span id="fota-console-state">SIMULATED SESSION</span>
+            </div>
+
+            <div class="fota-console-heading">
+                <div>
+                    <p class="eyebrow">FIRMWARE TRANSFER / LOCAL DEMO</p>
+                    <h2 id="fota-console-title">TCU update sequence</h2>
+                </div>
+                <span class="fota-version">04.28</span>
+            </div>
+
+            <div class="fota-progress-meta">
+                <span id="fota-phase">Preparing package</span>
+                <span id="fota-percent">00%</span>
+            </div>
+            <div class="fota-progress" id="fota-progress" role="progressbar"
+                aria-label="Simulated firmware update progress" aria-valuemin="0" aria-valuemax="100"
+                aria-valuenow="0">
+                <span id="fota-progress-fill"></span>
+            </div>
+
+            <div class="fota-system-checks" id="fota-system-checks"
+                aria-label="Simulated TCU system readiness checks">
+                <div class="fota-check" data-check="power"><span>SUPPLY</span><b>WAIT</b></div>
+                <div class="fota-check" data-check="storage"><span>STORAGE</span><b>WAIT</b></div>
+                <div class="fota-check" data-check="slot"><span>FLASH SLOT</span><b>WAIT</b></div>
+                <div class="fota-check" data-check="update-service"><span>UPDATE AGENT</span><b>WAIT</b></div>
+                <div class="fota-check" data-check="network-service"><span>LINK SERVICE</span><b>WAIT</b></div>
+            </div>
+
+            <div class="fota-terminal">
+                <pre id="fota-log" role="log" aria-live="polite" aria-relevant="additions"></pre>
+                <div class="fota-reboot-curtain" id="fota-reboot-curtain" aria-hidden="true">
+                    <span class="reboot-indicator"></span>
+                    <b>TCU RESTARTING</b>
+                    <small>SIMULATED BOOT HANDOFF · PLEASE WAIT</small>
+                </div>
+            </div>
+
+            <p class="fota-disclosure">
+                SIMULATED UART OUTPUT · NO FIRMWARE IS DOWNLOADED OR INSTALLED
+            </p>
+        </div>
+    </dialog>
 
     <!-- SITE HEADER -->
     <header class="site-header">
@@ -1000,8 +1097,10 @@
         <section class="section-shell section-block contact-section" id="contact">
             <div class="contact-heading">
                 <div class="eyebrow">05 / ESTABLISH CONNECTION</div>
-                <h2>Have a system<br>in mind? <em>Let's connect.</em></h2>
-                <p>
+                <h2><span id="contact-heading-lead">Have a system in mind?</span>
+                    <em id="contact-heading-accent">Let's connect.</em>
+                </h2>
+                <p id="contact-description">
                     Open to conversations around automotive telematics,
                     embedded software, vehicle systems, system engineering
                     and automation development.
@@ -1011,9 +1110,11 @@
             <div class="secure-connection">
 
                 <div class="secure-connection-heading">
-                    <span class="eyebrow">MQTT / CONTACT HANDOFF</span>
-                    <h3 id="contact-flow-heading">Send a signal. <em>Start a conversation.</em></h3>
-                    <p>
+                    <span class="eyebrow" id="contact-flow-eyebrow">MQTT / CONTACT HANDOFF</span>
+                    <h3 id="contact-flow-heading"><span id="contact-flow-lead">Send a signal.</span>
+                        <em id="contact-flow-accent">Start a conversation.</em>
+                    </h3>
+                    <p id="contact-flow-description">
                         Choose a topic and preview a CONNECT → CONNACK → PUBLISH exchange.
                         Nothing leaves this page unless you choose to open and send an email.
                     </p>
@@ -1065,17 +1166,19 @@
                                 <option value="embedded">Embedded software</option>
                                 <option value="automation">Automation &amp; testing</option>
                                 <option value="collaboration">Another engineering idea</option>
+                                <option value="recruiting">Recruiting / role fit</option>
+                                <option value="team-collaboration">Engineering team collaboration</option>
                             </select>
                         </label>
 
                         <button class="handshake-trigger" id="contact-handshake-start" type="button"
                             aria-describedby="contact-handshake-status">
-                            <span>Preview handshake</span><b>↗</b>
+                            <span id="contact-preview-label">Preview handshake</span><b>↗</b>
                         </button>
 
                         <a class="contact-primary" id="contact-email"
                             href="mailto:meghadrikoley9@gmail.com">
-                            <span>Open email composer</span><b>↗</b>
+                            <span id="contact-email-label">Open email composer</span><b>↗</b>
                         </a>
                     </div>
 
@@ -1097,7 +1200,7 @@
                     <span>READY</span>
                 </div>
                 <div class="console-body">
-                    <p class="console-comment">/* A new engineering connection starts here */</p>
+                    <p class="console-comment" id="contact-console-comment">/* A new engineering connection starts here */</p>
                     <p><span class="console-prompt">MK@portfolio:~$</span> initiate_contact</p>
                     <div class="console-output">
                         <span>IDENTITY</span><b>MEGHADRI KOLEY</b>
@@ -1113,12 +1216,18 @@
                         <a href="https://www.linkedin.com/in/meghadri-koley-165018203/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
                         <a href="https://github.com/Meghadri-Koley" target="_blank" rel="noreferrer">GITHUB ↗</a>
                     </div>
+                    <button class="fota-pending" id="fota-pending" type="button" hidden>
+                        <span><i aria-hidden="true"></i> PENDING UPDATE</span>
+                        <b>FOTA / REVIEW ↗</b>
+                    </button>
                 </div>
                 <div class="console-bottom">
                     <span>END-TO-END CONNECTION</span>
                     <span>MK / INDIA</span>
                 </div>
             </div>
+
+            <div class="contact-fota-end" id="contact-fota-end" aria-hidden="true"></div>
         </section>
 
     </main>

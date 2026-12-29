@@ -125,15 +125,30 @@
   const welcome = $("#welcome-screen");
   const boot = $("#boot-screen");
   const transition = $("#accent-transition");
+  const transitionLabel = $("#transition-label");
+  const fotaOffer = $("#fota-offer");
+  const fotaConsole = $("#fota-console");
 
   const enterButton = $("#enter-portfolio");
   const themeButton = $("#header-theme");
   const accentButton = $("#header-accent");
+  const fotaInstallButton = $("#fota-install");
+  const fotaLaterButton = $("#fota-later");
+  const fotaPendingButton = $("#fota-pending");
+  const contactFotaEnd = $("#contact-fota-end");
 
   const bootOutput = $("#boot-output");
   const progressBar = $("#boot-progress");
   const bootPercent = $("#boot-percent");
   const bootStage = $("#boot-stage");
+  const fotaPhase = $("#fota-phase");
+  const fotaPercent = $("#fota-percent");
+  const fotaProgress = $("#fota-progress");
+  const fotaProgressFill = $("#fota-progress-fill");
+  const fotaLog = $("#fota-log");
+  const fotaConsoleState = $("#fota-console-state");
+  const fotaSystemChecks = $("#fota-system-checks");
+  const fotaRebootCurtain = $("#fota-reboot-curtain");
 
   const validThemes = ["dark", "light"];
   const validAccents = ["mint", "blue", "amber", "violet"];
@@ -184,10 +199,26 @@
     }
   }
 
+  let fotaInstalled = false;
+  let fotaDeferredThisSession = false;
   let selectedTheme = readPreference("mk-theme", "dark");
   let selectedAccent = readPreference("mk-accent", "mint");
   let selectedRole = readPreference("mk-role", "engineer");
   let selectedExplore = readPreference("mk-explore", "telematics");
+
+  fotaInstalled =
+    readPreference("mk-fota-installed", "false") === "true";
+
+  if (fotaInstalled) {
+    validAccents.push("burgundy");
+  }
+
+  try {
+    fotaDeferredThisSession =
+      sessionStorage.getItem("mk-fota-deferred") === "true";
+  } catch (error) {
+    fotaDeferredThisSession = false;
+  }
 
   let bootStarted = false;
   let bootTimers = [];
@@ -228,9 +259,16 @@
       const active =
         button.dataset.accent === selectedAccent;
 
+      button.hidden =
+        button.dataset.accent === "burgundy" && !fotaInstalled;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     });
+
+    $("#accent-choices").classList.toggle(
+      "fota-unlocked",
+      fotaInstalled
+    );
   }
 
   function applyTheme(theme, save = true) {
@@ -517,6 +555,8 @@
           }
         }
 
+        window.setTimeout(checkContactEnd, 900);
+
       }, 450);
 
     }, 450);
@@ -635,7 +675,8 @@
     mint: "#65dba9",
     blue: "#398fe8",
     amber: "#d99a36",
-    violet: "#a58ae8"
+    violet: "#a58ae8",
+    burgundy: "#c56b7e"
   };
 
   let transitionTimers = [];
@@ -689,11 +730,16 @@
      ACCENT CHANGE
      ------------------------------- */
 
-  function changeAccent() {
-    if (accentChanging || !transition) return;
+  function changeAccentTo(newAccent, label) {
+    if (
+      accentChanging ||
+      !transition ||
+      !validAccents.includes(newAccent)
+    ) {
+      return;
+    }
 
     const oldAccent = selectedAccent;
-    const newAccent = nextAccent(oldAccent);
 
     accentChanging = true;
     document.documentElement.classList.add("lock-scroll");
@@ -702,6 +748,11 @@
     clearTransitionTimers();
 
     // Start the vehicle animation using the current palette.
+    if (transitionLabel) {
+      transitionLabel.textContent =
+        label || "MK AUTOMOTIVE SYSTEMS · INITIALISING";
+    }
+
     setTransitionAccent(oldAccent);
     restartVehicleAnimation();
 
@@ -718,14 +769,375 @@
       transition.classList.remove("active");
       document.documentElement.classList.remove("lock-scroll");
       body.classList.remove("lock-scroll");
+      if (transitionLabel) {
+        transitionLabel.textContent =
+          "MK AUTOMOTIVE SYSTEMS · INITIALISING";
+      }
       accentChanging = false;
     }, ACCENT_TRANSITION_DURATION);
 
     transitionTimers.push(finishTimer);
   }
 
+  function changeAccent() {
+    changeAccentTo(nextAccent(selectedAccent));
+  }
+
   if (accentButton) {
     accentButton.addEventListener("click", changeAccent);
+  }
+
+  /* -------------------------------
+     SIMULATED FOTA UPDATE
+     ------------------------------- */
+
+  let fotaRunning = false;
+  let fotaLogSequence = 0;
+  let fotaEndReached = false;
+  let fotaOfferShownThisSession = false;
+
+  function showFotaOffer(force = false) {
+    if (
+      fotaInstalled ||
+      body.dataset.stage !== "portfolio" ||
+      (!force && (
+        !fotaEndReached ||
+        fotaDeferredThisSession ||
+        fotaOfferShownThisSession
+      )) ||
+      !fotaOffer ||
+      typeof fotaOffer.showModal !== "function"
+    ) {
+      return;
+    }
+
+    fotaOfferShownThisSession = true;
+    fotaOffer.showModal();
+    fotaInstallButton.focus();
+  }
+
+  function updateFotaPendingButton() {
+    if (!fotaPendingButton) return;
+
+    fotaPendingButton.hidden =
+      !fotaDeferredThisSession || fotaInstalled;
+  }
+
+  function checkContactEnd() {
+    if (!contactFotaEnd) return;
+
+    const bounds = contactFotaEnd.getBoundingClientRect();
+    const isVisible =
+      bounds.top <= window.innerHeight && bounds.bottom >= 0;
+
+    fotaEndReached = isVisible;
+
+    if (isVisible) {
+      showFotaOffer();
+    }
+  }
+
+  function deferFotaOffer() {
+    fotaDeferredThisSession = true;
+
+    try {
+      sessionStorage.setItem("mk-fota-deferred", "true");
+    } catch (error) {
+      fotaDeferredThisSession = true;
+    }
+
+    updateFotaPendingButton();
+    fotaOffer.close();
+  }
+
+  function updateFotaProgress(value) {
+    const progress = Math.max(0, Math.min(100, Math.round(value)));
+
+    fotaProgress.setAttribute("aria-valuenow", String(progress));
+    fotaProgressFill.style.width = `${progress}%`;
+    fotaPercent.textContent =
+      `${String(progress).padStart(2, "0")}%`;
+  }
+
+  function appendFotaLog(message) {
+    const elapsed = fotaLogSequence * 287;
+    const seconds = Math.floor(elapsed / 1000);
+    const milliseconds = elapsed % 1000;
+    const timestamp =
+      `00:${String(seconds).padStart(2, "0")}.` +
+      String(milliseconds).padStart(3, "0");
+
+    fotaLogSequence += 1;
+    fotaLog.textContent += `[${timestamp}] ${message}\n`;
+    fotaLog.scrollTop = fotaLog.scrollHeight;
+  }
+
+  function setFotaCheck(name, state, label = state) {
+    const check = $(`[data-check="${name}"]`, fotaSystemChecks);
+
+    if (!check) return;
+
+    check.dataset.state = state.toLowerCase();
+    $("b", check).textContent = label;
+  }
+
+  function delayFota(milliseconds) {
+    return new Promise(resolve => {
+      window.setTimeout(resolve, milliseconds);
+    });
+  }
+
+  async function runFotaReadiness() {
+    fotaPhase.textContent = "READY / SYSTEM CHECK";
+    fotaConsoleState.textContent = "PRE-FLIGHT";
+    appendFotaLog("ReadinessManager::pre-flight checks started");
+
+    for (const check of $$(".fota-check", fotaSystemChecks)) {
+      check.dataset.state = "wait";
+      $("b", check).textContent = "WAIT";
+    }
+
+    await delayFota(280);
+    setFotaCheck("power", "OK");
+    appendFotaLog("SystemCheck::supply voltage profile=PASS");
+    setFotaCheck("storage", "OK");
+    appendFotaLog("SystemCheck::storage headroom=PASS");
+    setFotaCheck("slot", "OK");
+    appendFotaLog("SystemCheck::inactive slot B available");
+
+    setFotaCheck("update-service", "NOK");
+    appendFotaLog("SystemCheck::FOTAManager service=NOK code=SIM_STALE");
+    setFotaCheck("network-service", "NOK");
+    appendFotaLog("SystemCheck::LinkMonitor service=NOK code=SIM_STALE");
+    fotaPhase.textContent = "READY / 2 SERVICES NOK";
+    fotaConsoleState.textContent = "SERVICE RESTART REQUIRED";
+
+    await delayFota(1500);
+    setFotaCheck("update-service", "RESTART");
+    setFotaCheck("network-service", "RESTART");
+    fotaPhase.textContent = "RESTARTING SERVICES";
+    appendFotaLog("ServiceSupervisor::restart FOTAManager requested");
+    appendFotaLog("ServiceSupervisor::restart LinkMonitor requested");
+
+    await delayFota(1350);
+    setFotaCheck("update-service", "OK", "OK / RESTARTED");
+    setFotaCheck("network-service", "OK", "OK / RESTARTED");
+    appendFotaLog("ServiceSupervisor::FOTAManager state=ACTIVE");
+    appendFotaLog("ServiceSupervisor::LinkMonitor state=ACTIVE");
+    appendFotaLog("ReadinessManager::all systems status=OK");
+    fotaPhase.textContent = "READY / ALL SYSTEMS OK";
+    fotaConsoleState.textContent = "READY";
+
+    await delayFota(500);
+  }
+
+  function shuffledLogs(messages) {
+    const shuffled = [...messages];
+
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [shuffled[index], shuffled[swapIndex]] =
+        [shuffled[swapIndex], shuffled[index]];
+    }
+
+    return shuffled;
+  }
+
+  function runFotaPhase(phase, start, end, duration, messages) {
+    fotaPhase.textContent = phase;
+    const phaseStates = {
+      "PACKAGE DOWNLOAD": "DOWNLOADING",
+      "PACKAGE VERIFICATION": "VERIFYING",
+      "A/B SLOT INSTALLATION": "INSTALLING",
+      "POST-BOOT VALIDATION": "POST-BOOT CHECK",
+      "CLEANUP / COMMIT": "FINISHING / CLEANUP"
+    };
+    fotaConsoleState.textContent =
+      phaseStates[phase] || "SIMULATED SESSION";
+
+    const logs = shuffledLogs(messages);
+    let elapsed = 0;
+    let emittedLogs = 0;
+
+    return new Promise(resolve => {
+      const timer = window.setInterval(() => {
+        elapsed = Math.min(elapsed + 100, duration);
+        const fraction = elapsed / duration;
+        const targetLogs = Math.floor(fraction * logs.length);
+
+        while (emittedLogs < targetLogs) {
+          appendFotaLog(logs[emittedLogs]);
+          emittedLogs += 1;
+        }
+
+        updateFotaProgress(start + (end - start) * fraction);
+
+        if (elapsed >= duration) {
+          while (emittedLogs < logs.length) {
+            appendFotaLog(logs[emittedLogs]);
+            emittedLogs += 1;
+          }
+
+          window.clearInterval(timer);
+          resolve();
+        }
+      }, 100);
+    });
+  }
+
+  function persistFotaUnlock() {
+    let persisted = true;
+
+    try {
+      localStorage.setItem("mk-fota-installed", "true");
+    } catch (error) {
+      persisted = false;
+    }
+
+    fotaInstalled = true;
+
+    if (!validAccents.includes("burgundy")) {
+      validAccents.push("burgundy");
+    }
+
+    fotaDeferredThisSession = false;
+    try {
+      sessionStorage.removeItem("mk-fota-deferred");
+    } catch (error) {
+      fotaDeferredThisSession = false;
+    }
+
+    updateAccentButtons();
+    updateFotaPendingButton();
+
+    return persisted;
+  }
+
+  async function runFotaUpdate() {
+    if (fotaRunning) return;
+
+    fotaRunning = true;
+    fotaLogSequence = 0;
+    fotaLog.textContent = "";
+    updateFotaProgress(0);
+    fotaConsoleState.textContent = "SIMULATED SESSION";
+    fotaOffer.close();
+    fotaConsole.showModal();
+
+    appendFotaLog("UART session opened / local simulation only");
+    appendFotaLog("FOTAManager::campaign received id=MK-DEMO-042");
+    await runFotaReadiness();
+
+    await runFotaPhase("PACKAGE DOWNLOAD", 0, 42, 2600, [
+      "UpdateAgent::compatibility profile=TCU_SIM result=PASS",
+      "DownloadManager::transport=HTTPS mode=SIMULATED",
+      "ManifestVerifier::signature valid algorithm=ECDSA_P256",
+      "ChunkReceiver::block 0001/0016 crc=PASS",
+      "TransferMonitor::payload received bytes=2,048,000",
+      "FOTAManager::download complete status=VERIFIED"
+    ]);
+
+    await runFotaPhase("PACKAGE VERIFICATION", 42, 54, 1100, [
+      "PayloadVerifier::SHA256 digest match",
+      "DependencyResolver::target package MK-HMI-04.28",
+      "VersionController::compatibility check complete"
+    ]);
+
+    await runFotaPhase("A/B SLOT INSTALLATION", 54, 90, 3000, [
+      "SlotManager::inactive partition B selected",
+      "ImageInstaller::write bundle=MK-HMI-04.28-DEMO",
+      "PaletteService::stage asset=burgundy-cream",
+      "ConfigMigrator::schema compatibility=PASS",
+      "FlashWriter::chunk verification crc32=PASS",
+      "BootControl::pending slot set to B",
+      "UpdateOrchestrator::install checkpoint=90%"
+    ]);
+
+    appendFotaLog("FOTAManager::handoff to BootControl");
+    appendFotaLog("BootControl::restart requested reason=FOTA_DEMO");
+    fotaPhase.textContent = "REBOOT / BOOT HEALTH CHECK";
+    fotaConsoleState.textContent = "TCU REBOOTING";
+    fotaRebootCurtain.setAttribute("aria-hidden", "false");
+    fotaConsole.classList.add("rebooting");
+
+    await new Promise(resolve => window.setTimeout(resolve, 2200));
+
+    fotaConsole.classList.remove("rebooting");
+    fotaRebootCurtain.setAttribute("aria-hidden", "true");
+    appendFotaLog("BootHealthMonitor::slot B startup=OK");
+    appendFotaLog("NetworkService::vehicle bus status=SIMULATED");
+
+    await runFotaPhase("POST-BOOT VALIDATION", 90, 98, 1400, [
+      "FOTAManager::post-boot validation=PASS",
+      "InterfaceService::theme asset burgundy-cream=READY",
+      "HealthMonitor::critical checks=PASS"
+    ]);
+
+    await runFotaPhase("CLEANUP / COMMIT", 98, 100, 900, [
+      "CleanupService::temporary package cache removed",
+      "UpdateOrchestrator::campaign complete result=SUCCESS"
+    ]);
+
+    const persisted = persistFotaUnlock();
+
+    appendFotaLog(
+      persisted
+        ? "PaletteRegistry::Burgundy-Cream available after reload"
+        : "Storage unavailable::palette unlock is for this session only"
+    );
+    fotaPhase.textContent = persisted
+      ? "UPDATE COMPLETE"
+      : "COMPLETE / SAVE UNAVAILABLE";
+    fotaConsoleState.textContent = persisted
+      ? "INSTALLATION COMPLETE"
+      : "SESSION ONLY";
+
+    await new Promise(resolve => window.setTimeout(resolve, 900));
+
+    fotaConsole.close();
+    fotaConsole.classList.remove("rebooting");
+    fotaRunning = false;
+    changeAccentTo(
+      "burgundy",
+      "FOTA COMPLETE · BURGUNDY / CREAM ENABLED"
+    );
+  }
+
+  if (fotaInstallButton && fotaOffer && fotaConsole) {
+    fotaInstallButton.addEventListener("click", runFotaUpdate);
+    fotaLaterButton.addEventListener("click", deferFotaOffer);
+
+    if (fotaPendingButton) {
+      fotaPendingButton.addEventListener("click", () => {
+        showFotaOffer(true);
+      });
+    }
+
+    fotaOffer.addEventListener("cancel", event => {
+      event.preventDefault();
+      deferFotaOffer();
+    });
+
+    fotaConsole.addEventListener("cancel", event => {
+      event.preventDefault();
+    });
+
+    updateFotaPendingButton();
+
+    if ("IntersectionObserver" in window && contactFotaEnd) {
+      const contactFotaObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.target === contactFotaEnd) checkContactEnd();
+        });
+      });
+
+      contactFotaObserver.observe(contactFotaEnd);
+    } else if (contactFotaEnd) {
+      window.addEventListener("scroll", checkContactEnd, {
+        passive: true
+      });
+      checkContactEnd();
+    }
   }
 
 
@@ -849,8 +1261,73 @@
       collaboration: {
         label: "another engineering idea",
         topic: "engineering-idea"
+      },
+      recruiting: {
+        label: "recruiting and role fit",
+        topic: "recruiting-role-fit"
+      },
+      "team-collaboration": {
+        label: "engineering team collaboration",
+        topic: "engineering-team-collaboration"
       }
     };
+    const contactAudiences = {
+      recruiter: {
+        headingLead: "Recruiting for a role?",
+        headingAccent: "Let's talk fit.",
+        description:
+          "Share the role, level and location. I can highlight relevant work across automotive telematics, embedded systems, vehicle networking and test automation.",
+        flowEyebrow: "RECRUITER / ROLE DISCUSSION",
+        flowLead: "Have a role in mind?",
+        flowAccent: "Let's talk.",
+        flowDescription:
+          "Choose a topic and preview an email. Include the position, level and location so I can share the most relevant experience.",
+        topic: "recruiting",
+        previewLabel: "Preview role-fit handoff",
+        emailLabel: "Email about a role",
+        consoleComment: "/* Let's see where my experience fits your role */"
+      },
+      manager: {
+        headingLead: "Have an engineering challenge?",
+        headingAccent: "Let's explore it.",
+        description:
+          "Share your team's goals, system scope or validation challenge. We can discuss how connected-vehicle, diagnostics and automation experience might help.",
+        flowEyebrow: "ENGINEERING / TEAM DISCUSSION",
+        flowLead: "Discuss the challenge.",
+        flowAccent: "Explore collaboration.",
+        flowDescription:
+          "Choose a topic and preview an email. Include the system scope, team goals and technical priorities to start with context.",
+        topic: "team-collaboration",
+        previewLabel: "Preview team handoff",
+        emailLabel: "Discuss team needs",
+        consoleComment: "/* Aligning automotive systems work with team goals */"
+      },
+      default: {
+        headingLead: "Have a system in mind?",
+        headingAccent: "Let's connect.",
+        description:
+          "Open to conversations around automotive telematics, embedded software, vehicle systems, system engineering and automation development.",
+        flowEyebrow: "MQTT / CONTACT HANDOFF",
+        flowLead: "Send a signal.",
+        flowAccent: "Start a conversation.",
+        flowDescription:
+          "Choose a topic and preview a CONNECT → CONNACK → PUBLISH exchange. Nothing leaves this page unless you choose to open and send an email.",
+        topic: "telematics",
+        previewLabel: "Preview handshake",
+        emailLabel: "Open email composer",
+        consoleComment: "/* A new engineering connection starts here */"
+      }
+    };
+    const contactHeadingLead = $("#contact-heading-lead");
+    const contactHeadingAccent = $("#contact-heading-accent");
+    const contactDescription = $("#contact-description");
+    const contactFlowEyebrow = $("#contact-flow-eyebrow");
+    const contactFlowLead = $("#contact-flow-lead");
+    const contactFlowAccent = $("#contact-flow-accent");
+    const contactFlowDescription = $("#contact-flow-description");
+    const contactPreviewLabel = $("#contact-preview-label");
+    const contactEmailLabel = $("#contact-email-label");
+    const contactConsoleComment = $("#contact-console-comment");
     const contactEmailAddress =
       contactEmail.getAttribute("href").split("?")[0];
     const contactHandshakeSteps =
@@ -867,16 +1344,44 @@
 
     function updateContactEmail() {
       const topic = selectedContactTopic();
-      const subject = encodeURIComponent(
-        `Let's connect about ${topic.label}`
-      );
+      const subject =
+        selectedRole === "recruiter"
+          ? `Role discussion: ${topic.label}`
+          : selectedRole === "manager"
+            ? `Engineering collaboration: ${topic.label}`
+            : `Let's connect about ${topic.label}`;
+      const encodedSubject = encodeURIComponent(subject);
+      const messageBody =
+        selectedRole === "recruiter"
+          ? `Hello Meghadri,\n\nI'd like to discuss a role opportunity related to ${topic.label} and how your automotive systems experience could align.\n\nRole title:\nLocation:\nHiring timeline:\n\n`
+          : selectedRole === "manager"
+            ? `Hello Meghadri,\n\nI'd like to discuss ${topic.label} and where your experience could support our team.\n\nSystem or domain:\nTeam goal:\nCurrent challenge:\n\n`
+            : `Hi Meghadri,\n\nI'd like to discuss ${topic.label}.\n\n`;
       const message = encodeURIComponent(
-        `Hi Meghadri,\n\nI'd like to discuss ${topic.label}.\n\n`
+        messageBody
       );
 
       contactTopicPath.textContent = `mk/contact/${topic.topic}`;
       contactEmail.href =
-        `${contactEmailAddress}?subject=${subject}&body=${message}`;
+        `${contactEmailAddress}?subject=${encodedSubject}&body=${message}`;
+    }
+
+    function updateContactAudience() {
+      const audience =
+        contactAudiences[selectedRole] || contactAudiences.default;
+
+      contactHeadingLead.textContent = audience.headingLead;
+      contactHeadingAccent.textContent = audience.headingAccent;
+      contactDescription.textContent = audience.description;
+      contactFlowEyebrow.textContent = audience.flowEyebrow;
+      contactFlowLead.textContent = audience.flowLead;
+      contactFlowAccent.textContent = audience.flowAccent;
+      contactFlowDescription.textContent = audience.flowDescription;
+      contactPreviewLabel.textContent = audience.previewLabel;
+      contactEmailLabel.textContent = audience.emailLabel;
+      contactConsoleComment.textContent = audience.consoleComment;
+      contactTopic.value = audience.topic;
+      updateContactEmail();
     }
 
     function updateHandshakeSteps(activeIndex) {
@@ -908,6 +1413,10 @@
         `Ready to preview ${selectedContactTopic().label}. Nothing has been sent.`;
       contactHandshakeButtonLabel.textContent = "Preview handshake";
       updateHandshakeSteps(-1);
+    });
+
+    $$("#role-choices .choice").forEach(button => {
+      button.addEventListener("click", updateContactAudience);
     });
 
     contactHandshakeButton.addEventListener("click", () => {
@@ -972,7 +1481,7 @@
       playPhase(0);
     });
 
-    updateContactEmail();
+    updateContactAudience();
   }
 
   /* =================================================
