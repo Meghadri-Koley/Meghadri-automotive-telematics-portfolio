@@ -1590,6 +1590,145 @@
   }
 
   /* =================================================
+     LIVE NETWORK CONDITIONS
+     ================================================= */
+
+  const networkLinkState = $("#network-link-state");
+  const networkOnlineValue = $("#network-online-value");
+  const networkType = $("#network-type");
+  const networkEffectiveType = $("#network-effective-type");
+  const networkEstimatedRtt = $("#network-estimated-rtt");
+  const networkDownlink = $("#network-downlink");
+  const networkDataSaver = $("#network-data-saver");
+  const networkLatency = $("#network-latency");
+  const networkCheckButton = $("#network-check-button");
+  const networkCheckLabel = $("#network-check-label");
+  const networkProbeStatus = $("#network-probe-status");
+  const networkLastChecked = $("#network-last-checked");
+
+  function updateNetworkReadings() {
+    if (!networkLinkState || !networkOnlineValue) return;
+
+    const online = navigator.onLine;
+    const connection = navigator.connection;
+
+    networkLinkState.dataset.state = online ? "online" : "offline";
+    networkOnlineValue.textContent = online
+      ? "BROWSER REPORTS ONLINE"
+      : "BROWSER REPORTS OFFLINE";
+    networkType.textContent =
+      connection && connection.type
+        ? connection.type.toUpperCase()
+        : "NOT EXPOSED";
+    networkEffectiveType.textContent =
+      connection && connection.effectiveType
+        ? connection.effectiveType.toUpperCase()
+        : "NOT EXPOSED";
+    networkEstimatedRtt.textContent =
+      connection && Number.isFinite(connection.rtt) && connection.rtt > 0
+        ? `${Math.round(connection.rtt)} ms`
+        : "NOT EXPOSED";
+    networkDownlink.textContent =
+      connection && Number.isFinite(connection.downlink) && connection.downlink > 0
+        ? `${connection.downlink.toFixed(1)} Mbps`
+        : "NOT EXPOSED";
+    networkDataSaver.textContent =
+      connection && typeof connection.saveData === "boolean"
+        ? connection.saveData
+          ? "ON"
+          : "OFF"
+        : "NOT EXPOSED";
+  }
+
+  async function runNetworkCheck() {
+    if (
+      !networkCheckButton ||
+      !networkCheckLabel ||
+      networkCheckButton.disabled
+    ) {
+      return;
+    }
+
+    networkCheckButton.disabled = true;
+    networkCheckButton.setAttribute("aria-busy", "true");
+    networkCheckLabel.textContent = "Checking";
+    networkLatency.textContent = "CHECKING...";
+    networkProbeStatus.textContent = "Measuring a request to the portfolio host…";
+    networkLastChecked.textContent = new Date().toLocaleTimeString();
+
+    let timeout = 0;
+
+    try {
+      if (window.location.protocol === "file:") {
+        networkLatency.textContent = "UNAVAILABLE";
+        networkProbeStatus.textContent =
+          "Open the hosted site over HTTP(S) to measure a live request; a file preview has no network host.";
+        return;
+      }
+
+      if (typeof AbortController !== "function") {
+        networkLatency.textContent = "UNAVAILABLE";
+        networkProbeStatus.textContent =
+          "This browser cannot run a timed request to the portfolio host.";
+        return;
+      }
+
+      const controller = new AbortController();
+      timeout = window.setTimeout(() => controller.abort(), 8000);
+      const endpoint = new URL("favicon.svg", document.baseURI);
+      endpoint.searchParams.set("network-check", String(Date.now()));
+      const startedAt = performance.now();
+      const response = await fetch(endpoint.href, {
+        cache: "no-store",
+        credentials: "same-origin",
+        signal: controller.signal
+      });
+      await response.arrayBuffer();
+      const elapsed = Math.max(0, Math.round(performance.now() - startedAt));
+
+      if (!response.ok) {
+        networkLatency.textContent = `HTTP ${response.status}`;
+        networkProbeStatus.textContent =
+          `The portfolio host responded with HTTP ${response.status}; no latency reading was recorded.`;
+        return;
+      }
+
+      networkLatency.textContent = `${elapsed} ms`;
+      networkProbeStatus.textContent =
+        `Portfolio host responded with HTTP ${response.status}. This includes host response time, not radio RTT.`;
+    } catch (error) {
+      networkLatency.textContent =
+        error && error.name === "AbortError" ? "TIMEOUT" : "UNAVAILABLE";
+      networkProbeStatus.textContent =
+        error && error.name === "AbortError"
+          ? "The portfolio host did not respond within 8 seconds."
+          : "Could not reach the portfolio host. Check the connection and retry.";
+    } finally {
+      if (timeout) window.clearTimeout(timeout);
+      networkCheckButton.disabled = false;
+      networkCheckButton.removeAttribute("aria-busy");
+      networkCheckLabel.textContent = "Run live check";
+    }
+  }
+
+  if (networkLinkState) {
+    updateNetworkReadings();
+    window.addEventListener("online", updateNetworkReadings);
+    window.addEventListener("offline", updateNetworkReadings);
+
+    if (
+      navigator.connection &&
+      typeof navigator.connection.addEventListener === "function"
+    ) {
+      navigator.connection.addEventListener("change", updateNetworkReadings);
+    }
+  }
+
+  if (networkCheckButton) {
+    networkCheckButton.addEventListener("click", runNetworkCheck);
+  }
+
+  /* =================================================
      11. FOOTER YEAR
      ================================================= */
 

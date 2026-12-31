@@ -1185,6 +1185,61 @@
                     </div>
                 </article>
             </div>
+
+            <section class="network-panel" id="network-conditions" aria-labelledby="network-panel-title">
+                <div class="network-panel-top">
+                    <div>
+                        <p class="eyebrow">LIVE NETWORK / BROWSER TELEMETRY</p>
+                        <h3 id="network-panel-title">Connection diagnostics</h3>
+                    </div>
+                    <span class="network-live-indicator" id="network-link-state" data-state="unknown">
+                        <i aria-hidden="true"></i>
+                        <span id="network-online-value" aria-live="polite">READING STATUS</span>
+                    </span>
+                </div>
+
+                <div class="network-panel-content">
+                    <div class="network-metrics" role="group" aria-label="Browser-reported network conditions">
+                        <div class="network-metric">
+                            <span>CONNECTION TYPE</span><b id="network-type">NOT EXPOSED</b>
+                        </div>
+                        <div class="network-metric">
+                            <span>EFFECTIVE TYPE</span><b id="network-effective-type">NOT EXPOSED</b>
+                        </div>
+                        <div class="network-metric">
+                            <span>ESTIMATED RTT</span><b id="network-estimated-rtt">NOT EXPOSED</b>
+                        </div>
+                        <div class="network-metric">
+                            <span>ESTIMATED DOWNLINK</span><b id="network-downlink">NOT EXPOSED</b>
+                        </div>
+                        <div class="network-metric">
+                            <span>DATA SAVER</span><b id="network-data-saver">NOT EXPOSED</b>
+                        </div>
+                        <div class="network-metric">
+                            <span>MODEM SIGNAL / RSRP · RSRQ</span><b>NOT AVAILABLE IN BROWSER</b>
+                        </div>
+                    </div>
+
+                    <div class="network-probe">
+                        <span class="network-probe-label">FIRST-PARTY HTTP RTT</span>
+                        <strong id="network-latency">NOT CHECKED</strong>
+                        <span class="network-probe-caption">PORTFOLIO HOST / REQUEST ROUND-TRIP</span>
+                        <button class="network-check-button" id="network-check-button" type="button">
+                            <span id="network-check-label">Run live check</span><b aria-hidden="true">↗</b>
+                        </button>
+                        <p class="network-probe-status" id="network-probe-status" role="status" aria-live="polite">
+                            Run a check to measure a real request to this portfolio host.
+                        </p>
+                        <p class="network-last-checked">LAST ATTEMPT <time id="network-last-checked">NEVER</time></p>
+                    </div>
+                </div>
+
+                <p class="network-disclosure">
+                    Browser values are estimates and may not be supported. The on-demand check requests this
+                    portfolio's favicon only; readings are not saved or uploaded. HTTP RTT includes host response
+                    time. RSRP / RSRQ / SINR require modem telemetry and are not exposed to this webpage.
+                </p>
+            </section>
         </section>
 
         <!-- CONTACT -->
