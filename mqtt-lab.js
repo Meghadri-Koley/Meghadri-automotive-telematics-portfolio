@@ -670,6 +670,13 @@
     return mqttLibraryPromise;
   }
 
+  const sharedMqttApi = window.MK_MQTT_LAB && typeof window.MK_MQTT_LAB === "object"
+    ? window.MK_MQTT_LAB
+    : {};
+  sharedMqttApi.loadClientLibrary = loadMqttJs;
+  sharedMqttApi.createSessionId = createUuid;
+  window.MK_MQTT_LAB = sharedMqttApi;
+
   function connectMqtt(mqtt) {
     log("Initializing browser MQTT client...", "INFO");
     log("Connecting to the configured broker over WebSockets...", "INFO");
@@ -1068,14 +1075,14 @@
   });
   window.addEventListener("beforeunload", cleanup, { once: true });
 
-  const labCard = document.getElementById("mqtt-lab-card");
-  if ("IntersectionObserver" in window && labCard) {
+  const liveWorkbench = root.querySelector(".mqtt-lab-workbench");
+  if ("IntersectionObserver" in window && liveWorkbench) {
     const observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) {
         observer.disconnect();
         activateLab();
       }
     }, { rootMargin: "120px 0px" });
-    observer.observe(labCard);
+    observer.observe(liveWorkbench);
   }
 })();

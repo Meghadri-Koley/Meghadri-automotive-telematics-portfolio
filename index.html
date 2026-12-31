@@ -539,7 +539,6 @@
             <a href="#toolkit">Toolkit</a>
             <a href="#work">Work</a>
             <a href="#playground">Playground</a>
-            <a href="#mqtt-lab">MQTT Lab</a>
             <a href="#contact">Contact</a>
         </nav>
 
@@ -1165,183 +1164,7 @@
                     </div>
                 </article>
 
-                <article class="lab-card mqtt-lab-card" id="mqtt-lab-card">
-                    <div class="lab-card-top">
-                        <span class="lab-index">02 / MESSAGE SYSTEMS</span>
-                        <span class="lab-status lab-status-ready"><i></i> IMPLEMENTED</span>
-                    </div>
-                    <div class="lab-card-content">
-                        <div class="lab-symbol mqtt-lab-symbol" aria-hidden="true">
-                            <span>MQ</span><i></i><b>↔</b>
-                        </div>
-                        <h3>MQTT Lab</h3>
-                        <p>Register a live browser session with the telematics backend over MQTT.</p>
-                        <div class="mqtt-lab-card-flow" aria-label="Browser and TCU to MQTT broker to telematics backend">
-                            <span>BROWSER / TCU</span><i></i><span>MQTT</span><i></i><span>BACKEND</span>
-                        </div>
-                        <a class="mqtt-lab-launch" href="#mqtt-lab">ACTIVATE LIVE LAB <b aria-hidden="true">↗</b></a>
-                        <p class="lab-disclosure">NO MQTT CONNECTION UNTIL THE LAB IS ACTIVATED</p>
-                    </div>
-                </article>
             </div>
-
-            <section class="mqtt-lab-workbench" id="mqtt-lab" aria-labelledby="mqtt-lab-title">
-                <header class="mqtt-lab-header">
-                    <div>
-                        <p class="mqtt-lab-eyebrow">COMMUNICATION SUBSYSTEM / 01</p>
-                        <h3 id="mqtt-lab-title">Establish a connection.</h3>
-                        <p class="mqtt-lab-intro">
-                            Initialize a personalized session through the MQTT broker. The backend validates
-                            your visitor profile and returns a correlated session configuration.
-                        </p>
-                    </div>
-                    <div class="mqtt-lab-connection" role="status" aria-live="polite">
-                        <i class="mqtt-lab-dot" id="mqtt-lab-connection-dot" aria-hidden="true"></i>
-                        <span id="mqtt-lab-connection-text">STANDBY / NOT CONNECTED</span>
-                    </div>
-                </header>
-
-                <div class="mqtt-lab-flow" aria-label="Browser and TCU to MQTT broker to telematics backend to registration response">
-                    <span>BROWSER / TCU</span><b>→</b>
-                    <span>MQTT BROKER</span><b>→</b>
-                    <span>TELEMATICS BACKEND</span><b>→</b>
-                    <span>REGISTRATION RESPONSE</span>
-                </div>
-
-                <div class="mqtt-lab-toolbar">
-                    <div class="mqtt-lab-environment">
-                        <span>ENVIRONMENT</span><b id="mqtt-lab-environment">DETECTING</b>
-                        <span>BROKER</span><code id="mqtt-lab-broker">NOT CONFIGURED</code>
-                    </div>
-                    <button class="mqtt-lab-activate" id="mqtt-lab-activate" type="button">
-                        ACTIVATE MQTT LAB <b aria-hidden="true">↗</b>
-                    </button>
-                </div>
-
-                <div class="mqtt-lab-grid">
-                    <section class="mqtt-lab-panel" aria-labelledby="mqtt-lab-system-title">
-                        <h4 class="mqtt-lab-panel-title" id="mqtt-lab-system-title">
-                            SYSTEM STATUS <span>LIVE</span>
-                        </h4>
-                        <div class="mqtt-lab-metric">
-                            <span>TRANSPORT</span><b>MQTT OVER WEBSOCKETS</b>
-                        </div>
-                        <div class="mqtt-lab-metric">
-                            <span>CLIENT CONNECTION</span><b id="mqtt-lab-client-state">STANDBY</b>
-                        </div>
-                        <div class="mqtt-lab-metric">
-                            <span>BACKEND AVAILABILITY</span><b id="mqtt-lab-backend-availability">UNKNOWN</b>
-                        </div>
-                        <div class="mqtt-lab-metric">
-                            <span>BACKEND READINESS</span><b id="mqtt-lab-readiness">MQTT SIGNALS ONLY</b>
-                        </div>
-                        <div class="mqtt-lab-metric">
-                            <span>LAST HEARTBEAT</span><b id="mqtt-lab-heartbeat-age">WAITING</b>
-                        </div>
-                    </section>
-
-                    <section class="mqtt-lab-panel" aria-labelledby="mqtt-lab-session-title">
-                        <h4 class="mqtt-lab-panel-title" id="mqtt-lab-session-title">
-                            SESSION PARAMETERS <span>UUID</span>
-                        </h4>
-                        <div class="mqtt-lab-metric">
-                            <span>SESSION ID</span><b id="mqtt-lab-session-id">GENERATING…</b>
-                        </div>
-                        <div class="mqtt-lab-metric">
-                            <span>REQUEST ID</span><b id="mqtt-lab-request-id">WAITING</b>
-                        </div>
-                        <div class="mqtt-lab-metric">
-                            <span>BACKEND RESPONSE</span><b id="mqtt-lab-backend-state">WAITING</b>
-                        </div>
-                    </section>
-                </div>
-
-                <section class="mqtt-lab-terminal" aria-labelledby="mqtt-lab-log-title">
-                    <div class="mqtt-lab-terminal-head">
-                        <span id="mqtt-lab-log-title">SYSTEM EVENT LOG</span>
-                        <span id="mqtt-lab-log-count">0 EVENTS</span>
-                    </div>
-                    <div class="mqtt-lab-log" id="mqtt-lab-event-log" role="log"
-                        aria-live="polite" aria-relevant="additions" tabindex="0"></div>
-                </section>
-
-                <section class="mqtt-lab-panel mqtt-lab-registration" aria-labelledby="mqtt-lab-registration-title">
-                    <h4 class="mqtt-lab-panel-title" id="mqtt-lab-registration-title">
-                        VISITOR REGISTRATION <span>UPLINK</span>
-                    </h4>
-                    <p class="mqtt-lab-form-intro">
-                        This profile is sent to the telematics backend over MQTT. Name and message are optional.
-                    </p>
-
-                    <form id="mqtt-lab-registration-form" novalidate>
-                        <div class="mqtt-lab-form-grid">
-                            <div class="mqtt-lab-field">
-                                <label for="mqtt-lab-visitor-name">NAME <span>/ OPTIONAL</span></label>
-                                <input id="mqtt-lab-visitor-name" name="name" type="text" maxlength="60"
-                                    autocomplete="name" placeholder="How should we address you?">
-                                <small>MAX 60 CHARACTERS</small>
-                            </div>
-                            <div class="mqtt-lab-field">
-                                <label for="mqtt-lab-visitor-type">VISITOR TYPE <span>/ REQUIRED</span></label>
-                                <select id="mqtt-lab-visitor-type" name="visitor_type" required>
-                                    <option value="">Select your role</option>
-                                    <option value="Engineer">Engineer</option>
-                                    <option value="Recruiter / HR">Recruiter / HR</option>
-                                    <option value="Student">Student</option>
-                                    <option value="Automotive Enthusiast">Automotive Enthusiast</option>
-                                    <option value="Other">Other</option>
-                                </select>
-                            </div>
-                            <div class="mqtt-lab-field mqtt-lab-field-full">
-                                <label for="mqtt-lab-primary-interest">PRIMARY INTEREST <span>/ REQUIRED</span></label>
-                                <select id="mqtt-lab-primary-interest" name="primary_interest" required>
-                                    <option value="">Select an area of interest</option>
-                                    <option value="Automotive Telematics">Automotive Telematics</option>
-                                    <option value="Embedded Software">Embedded Software</option>
-                                    <option value="Vehicle Networking">Vehicle Networking</option>
-                                    <option value="Automation &amp; Testing">Automation &amp; Testing</option>
-                                    <option value="General Engineering">General Engineering</option>
-                                </select>
-                            </div>
-                            <div class="mqtt-lab-field mqtt-lab-field-full">
-                                <label for="mqtt-lab-visitor-message">MESSAGE <span>/ OPTIONAL</span></label>
-                                <textarea id="mqtt-lab-visitor-message" name="message" maxlength="500"
-                                    placeholder="Anything specific you would like to explore?"></textarea>
-                                <small id="mqtt-lab-message-counter">0 / 500</small>
-                            </div>
-                        </div>
-
-                        <div class="mqtt-lab-actions">
-                            <button class="mqtt-lab-submit" id="mqtt-lab-send-button" type="submit" disabled>
-                                INITIALIZE SESSION →
-                            </button>
-                            <span class="mqtt-lab-hint" id="mqtt-lab-send-hint">
-                                Activate the lab to establish an MQTT connection.
-                            </span>
-                        </div>
-                    </form>
-
-                    <div class="mqtt-lab-response" id="mqtt-lab-response" role="status" aria-live="polite">
-                        <h5 class="mqtt-lab-response-title" id="mqtt-lab-response-title"></h5>
-                        <p class="mqtt-lab-response-message" id="mqtt-lab-response-message"></p>
-                        <div id="mqtt-lab-configuration"></div>
-                        <p class="mqtt-lab-server-note" id="mqtt-lab-server-note"></p>
-                        <section class="mqtt-lab-intelligence" id="mqtt-lab-intelligence"
-                            aria-labelledby="mqtt-lab-intelligence-title">
-                            <h5 class="mqtt-lab-intel-label" id="mqtt-lab-intelligence-title">
-                                INDUSTRY INTELLIGENCE / LIVE FEED
-                            </h5>
-                            <p class="mqtt-lab-intel-headline" id="mqtt-lab-intel-headline"></p>
-                            <p class="mqtt-lab-intel-summary" id="mqtt-lab-intel-summary"></p>
-                            <p class="mqtt-lab-intel-meta" id="mqtt-lab-intel-meta"></p>
-                            <a class="mqtt-lab-intel-link" id="mqtt-lab-intel-link"
-                                href="#" target="_blank" rel="noopener noreferrer">
-                                READ ORIGINAL ARTICLE ↗
-                            </a>
-                        </section>
-                    </div>
-                </section>
-            </section>
 
             <section class="network-panel" id="network-conditions" aria-labelledby="network-panel-title">
                 <div class="network-panel-top">
@@ -1397,6 +1220,552 @@
                     time. RSRP / RSRQ / SINR require modem telemetry and are not exposed to this webpage.
                 </p>
             </section>
+            <!-- MQTT LAB / PLAYGROUND -->
+            <section class="mqtt-lab-section" id="mqtt-lab"
+                aria-labelledby="mqtt-lab-title">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">PLAYGROUND / MESSAGE SYSTEMS</div>
+                    <p class="playground-kicker">INTERACTIVE MQTT NETWORK PLAYGROUND</p>
+                    <h2 id="mqtt-lab-title">Vehicle messages,<br><em>visualized.</em></h2>
+                </div>
+                <p>
+                    Explore how vehicle data travels from ECUs through a TCU and MQTT broker
+                    to cloud services. Simulation traffic stays in this page; live mode is opt-in,
+                    separately configured and restricted to the vehicle/ topic namespace. The animated
+                    vehicle route is simulation-only; live mode reports actual browser-broker events.
+                </p>
+            </div>
+
+            <div class="mqtt-edu-workspace" id="mqtt-edu-workspace">
+                <section class="mqtt-edu-diagram-panel" aria-labelledby="mqtt-edu-diagram-heading">
+                    <div class="mqtt-edu-panel-heading">
+                        <div>
+                            <p class="mqtt-edu-section-index">01 / MESSAGE PATH</p>
+                            <h3 id="mqtt-edu-diagram-heading">Vehicle-to-cloud architecture</h3>
+                        </div>
+                        <span class="mqtt-edu-legend"><i></i> SELECT A COMPONENT</span>
+                    </div>
+
+                    <div class="mqtt-edu-diagram-scroll">
+                        <svg class="mqtt-edu-diagram" id="mqtt-edu-diagram" viewBox="0 0 1200 500"
+                            role="group" aria-label="Interactive automotive MQTT architecture diagram">
+                            <defs>
+                                <marker id="mqtt-edu-arrow" viewBox="0 0 10 10" refX="8" refY="5"
+                                    markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 0 L 10 5 L 0 10 z"></path>
+                                </marker>
+                                <marker id="mqtt-edu-arrow-active" viewBox="0 0 10 10" refX="8" refY="5"
+                                    markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 0 L 10 5 L 0 10 z"></path>
+                                </marker>
+                            </defs>
+
+                            <rect class="mqtt-edu-zone mqtt-edu-vehicle-zone" x="18" y="26"
+                                width="554" height="448" rx="12"></rect>
+                            <rect class="mqtt-edu-zone mqtt-edu-cloud-zone" x="624" y="26"
+                                width="558" height="448" rx="12"></rect>
+                            <text class="mqtt-edu-zone-label" x="42" y="59">AUTOMOTIVE VEHICLE</text>
+                            <text class="mqtt-edu-zone-label" x="648" y="59">CLOUD SERVICES</text>
+
+                            <path id="mqtt-edu-route-sensors-can" class="mqtt-edu-route"
+                                d="M 190 145 L 250 145" marker-end="url(#mqtt-edu-arrow)"></path>
+                            <path id="mqtt-edu-route-can-tcu" class="mqtt-edu-route"
+                                d="M 325 182 L 190 278" marker-end="url(#mqtt-edu-arrow)"></path>
+                            <path id="mqtt-edu-route-tcu-client" class="mqtt-edu-route"
+                                d="M 190 315 L 250 315" marker-end="url(#mqtt-edu-arrow)"></path>
+                            <path id="mqtt-edu-route-client-cellular" class="mqtt-edu-route"
+                                d="M 405 315 L 464 250" marker-end="url(#mqtt-edu-arrow)"></path>
+                            <path id="mqtt-edu-route-cellular-broker" class="mqtt-edu-route"
+                                d="M 535 250 L 625 145" marker-end="url(#mqtt-edu-arrow)"></path>
+                            <path id="mqtt-edu-route-broker-router" class="mqtt-edu-route"
+                                d="M 785 145 L 850 145" marker-end="url(#mqtt-edu-arrow)"></path>
+                            <path id="mqtt-edu-route-router-backend" class="mqtt-edu-route"
+                                d="M 925 182 L 825 278" marker-end="url(#mqtt-edu-arrow)"></path>
+                            <path id="mqtt-edu-route-router-dashboard" class="mqtt-edu-route"
+                                d="M 1000 145 L 1060 278" marker-end="url(#mqtt-edu-arrow)"></path>
+                            <circle class="mqtt-edu-packet" id="mqtt-edu-packet" r="7" cx="0" cy="0"
+                                aria-hidden="true"></circle>
+
+                            <g class="mqtt-edu-node" data-mqtt-node="sensors" tabindex="0" role="button"
+                                aria-label="Sensors and ECUs">
+                                <rect x="35" y="108" width="155" height="74" rx="7"></rect>
+                                <text class="mqtt-edu-node-title" x="112" y="139" text-anchor="middle">SENSORS / ECU</text>
+                                <text class="mqtt-edu-node-subtitle" x="112" y="160" text-anchor="middle">VEHICLE SIGNALS</text>
+                            </g>
+                            <g class="mqtt-edu-node" data-mqtt-node="can" tabindex="0" role="button"
+                                aria-label="CAN bus">
+                                <rect x="250" y="108" width="155" height="74" rx="7"></rect>
+                                <text class="mqtt-edu-node-title" x="327" y="139" text-anchor="middle">CAN BUS</text>
+                                <text class="mqtt-edu-node-subtitle" x="327" y="160" text-anchor="middle">IN-VEHICLE NETWORK</text>
+                            </g>
+                            <g class="mqtt-edu-node" data-mqtt-node="tcu" tabindex="0" role="button"
+                                aria-label="Telematics control unit and network access device">
+                                <rect x="35" y="278" width="155" height="74" rx="7"></rect>
+                                <text class="mqtt-edu-node-title" x="112" y="309" text-anchor="middle">TCU / NAD</text>
+                                <text class="mqtt-edu-node-subtitle" x="112" y="330" text-anchor="middle">DATA GATEWAY</text>
+                            </g>
+                            <g class="mqtt-edu-node" data-mqtt-node="client" tabindex="0" role="button"
+                                aria-label="Vehicle MQTT client">
+                                <rect x="250" y="278" width="155" height="74" rx="7"></rect>
+                                <text class="mqtt-edu-node-title" x="327" y="309" text-anchor="middle">MQTT CLIENT</text>
+                                <text class="mqtt-edu-node-subtitle" x="327" y="330" text-anchor="middle">PUBLISH / SUBSCRIBE</text>
+                            </g>
+                            <g class="mqtt-edu-node" data-mqtt-node="cellular" tabindex="0" role="button"
+                                aria-label="Cellular network">
+                                <rect x="464" y="213" width="126" height="74" rx="7"></rect>
+                                <text class="mqtt-edu-node-title" x="527" y="244" text-anchor="middle">CELLULAR</text>
+                                <text class="mqtt-edu-node-subtitle" x="527" y="265" text-anchor="middle">TLS / IP LINK</text>
+                            </g>
+                            <g class="mqtt-edu-node" data-mqtt-node="broker" tabindex="0" role="button"
+                                aria-label="MQTT broker">
+                                <rect x="630" y="108" width="155" height="74" rx="7"></rect>
+                                <text class="mqtt-edu-node-title" x="707" y="139" text-anchor="middle">MQTT BROKER</text>
+                                <text class="mqtt-edu-node-subtitle" x="707" y="160" text-anchor="middle">SESSION / DELIVERY</text>
+                            </g>
+                            <g class="mqtt-edu-node" data-mqtt-node="router" tabindex="0" role="button"
+                                aria-label="Topic router">
+                                <rect x="850" y="108" width="150" height="74" rx="7"></rect>
+                                <text class="mqtt-edu-node-title" x="925" y="139" text-anchor="middle">TOPIC ROUTER</text>
+                                <text class="mqtt-edu-node-subtitle" x="925" y="160" text-anchor="middle">FILTER MATCHING</text>
+                            </g>
+                            <g class="mqtt-edu-node" data-mqtt-node="backend" tabindex="0" role="button"
+                                aria-label="Telematics backend">
+                                <rect x="715" y="278" width="175" height="74" rx="7"></rect>
+                                <text class="mqtt-edu-node-title" x="802" y="309" text-anchor="middle">TELEMATICS BACKEND</text>
+                                <text class="mqtt-edu-node-subtitle" x="802" y="330" text-anchor="middle">APPLICATION LOGIC</text>
+                            </g>
+                            <g class="mqtt-edu-node" data-mqtt-node="dashboard" tabindex="0" role="button"
+                                aria-label="Web dashboard subscriber">
+                                <rect x="965" y="278" width="175" height="74" rx="7"></rect>
+                                <text class="mqtt-edu-node-title" x="1052" y="309" text-anchor="middle">WEB DASHBOARD</text>
+                                <text class="mqtt-edu-node-subtitle" x="1052" y="330" text-anchor="middle">SUBSCRIBER</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="mqtt-edu-node-info" id="mqtt-edu-node-info" role="status" aria-live="polite">
+                        <b id="mqtt-edu-node-info-title">TCU / NAD</b>
+                        <p id="mqtt-edu-node-info-copy"></p>
+                    </div>
+                </section>
+
+                <section class="mqtt-lab-workbench" aria-labelledby="mqtt-lab-live-title">
+                    <div class="mqtt-lab-live-intro">
+                        <p class="mqtt-lab-eyebrow">LIVE BACKEND WORKFLOW / SEPARATE FROM SIMULATOR</p>
+                        <h3 id="mqtt-lab-live-title">Real session registration</h3>
+                        <p class="mqtt-lab-intro">
+                            This form uses the portfolio registration topics and backend contract. The educational
+                            simulator below never publishes to or subscribes to these registration topics.
+                        </p>
+                    </div>
+                    <header class="mqtt-lab-header">
+                        <div class="mqtt-lab-live-header-copy">
+                            <p class="mqtt-lab-eyebrow">COMMUNICATION SUBSYSTEM / 01</p>
+                            <h3 id="mqtt-lab-connection-title">Establish a connection.</h3>
+                            <p class="mqtt-lab-intro">
+                                Initialize a personalized session through the MQTT broker. The backend validates
+                                your visitor profile and returns a correlated session configuration.
+                            </p>
+                        </div>
+                        <div class="mqtt-lab-connection" role="status" aria-live="polite">
+                            <i class="mqtt-lab-dot" id="mqtt-lab-connection-dot" aria-hidden="true"></i>
+                            <span id="mqtt-lab-connection-text">STANDBY / NOT CONNECTED</span>
+                        </div>
+                    </header>
+
+                    <div class="mqtt-lab-flow" aria-label="Browser and TCU to MQTT broker to telematics backend to registration response">
+                        <span>BROWSER / TCU</span><b>→</b>
+                        <span>MQTT BROKER</span><b>→</b>
+                        <span>TELEMATICS BACKEND</span><b>→</b>
+                        <span>REGISTRATION RESPONSE</span>
+                    </div>
+
+                    <div class="mqtt-lab-toolbar">
+                        <div class="mqtt-lab-environment">
+                            <span>ENVIRONMENT</span><b id="mqtt-lab-environment">DETECTING</b>
+                            <span>BROKER</span><code id="mqtt-lab-broker">NOT CONFIGURED</code>
+                        </div>
+                        <button class="mqtt-lab-activate" id="mqtt-lab-activate" type="button">
+                            ACTIVATE MQTT LAB <b aria-hidden="true">↗</b>
+                        </button>
+                    </div>
+
+                    <div class="mqtt-lab-grid">
+                        <section class="mqtt-lab-panel" aria-labelledby="mqtt-lab-system-title">
+                            <h4 class="mqtt-lab-panel-title" id="mqtt-lab-system-title">
+                                SYSTEM STATUS <span>LIVE</span>
+                            </h4>
+                            <div class="mqtt-lab-metric">
+                                <span>TRANSPORT</span><b>MQTT OVER WEBSOCKETS</b>
+                            </div>
+                            <div class="mqtt-lab-metric">
+                                <span>CLIENT CONNECTION</span><b id="mqtt-lab-client-state">STANDBY</b>
+                            </div>
+                            <div class="mqtt-lab-metric">
+                                <span>BACKEND AVAILABILITY</span><b id="mqtt-lab-backend-availability">UNKNOWN</b>
+                            </div>
+                            <div class="mqtt-lab-metric">
+                                <span>BACKEND READINESS</span><b id="mqtt-lab-readiness">MQTT SIGNALS ONLY</b>
+                            </div>
+                            <div class="mqtt-lab-metric">
+                                <span>LAST HEARTBEAT</span><b id="mqtt-lab-heartbeat-age">WAITING</b>
+                            </div>
+                        </section>
+
+                        <section class="mqtt-lab-panel" aria-labelledby="mqtt-lab-session-title">
+                            <h4 class="mqtt-lab-panel-title" id="mqtt-lab-session-title">
+                                SESSION PARAMETERS <span>UUID</span>
+                            </h4>
+                            <div class="mqtt-lab-metric">
+                                <span>SESSION ID</span><b id="mqtt-lab-session-id">GENERATING…</b>
+                            </div>
+                            <div class="mqtt-lab-metric">
+                                <span>REQUEST ID</span><b id="mqtt-lab-request-id">WAITING</b>
+                            </div>
+                            <div class="mqtt-lab-metric">
+                                <span>BACKEND RESPONSE</span><b id="mqtt-lab-backend-state">WAITING</b>
+                            </div>
+                        </section>
+                    </div>
+
+                    <section class="mqtt-lab-terminal" aria-labelledby="mqtt-lab-log-title">
+                        <div class="mqtt-lab-terminal-head">
+                            <span id="mqtt-lab-log-title">SYSTEM EVENT LOG</span>
+                            <span id="mqtt-lab-log-count">0 EVENTS</span>
+                        </div>
+                        <div class="mqtt-lab-log" id="mqtt-lab-event-log" role="log"
+                            aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+                    </section>
+
+                    <section class="mqtt-lab-panel mqtt-lab-registration" aria-labelledby="mqtt-lab-registration-title">
+                        <h4 class="mqtt-lab-panel-title" id="mqtt-lab-registration-title">
+                            VISITOR REGISTRATION <span>UPLINK</span>
+                        </h4>
+                        <p class="mqtt-lab-form-intro">
+                            This profile is sent to the telematics backend over MQTT. Name and message are optional.
+                        </p>
+
+                        <form id="mqtt-lab-registration-form" novalidate>
+                            <div class="mqtt-lab-form-grid">
+                                <div class="mqtt-lab-field">
+                                    <label for="mqtt-lab-visitor-name">NAME <span>/ OPTIONAL</span></label>
+                                    <input id="mqtt-lab-visitor-name" name="name" type="text" maxlength="60"
+                                        autocomplete="name" placeholder="How should we address you?">
+                                    <small>MAX 60 CHARACTERS</small>
+                                </div>
+                                <div class="mqtt-lab-field">
+                                    <label for="mqtt-lab-visitor-type">VISITOR TYPE <span>/ REQUIRED</span></label>
+                                    <select id="mqtt-lab-visitor-type" name="visitor_type" required>
+                                        <option value="">Select your role</option>
+                                        <option value="Engineer">Engineer</option>
+                                        <option value="Recruiter / HR">Recruiter / HR</option>
+                                        <option value="Student">Student</option>
+                                        <option value="Automotive Enthusiast">Automotive Enthusiast</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="mqtt-lab-field mqtt-lab-field-full">
+                                    <label for="mqtt-lab-primary-interest">PRIMARY INTEREST <span>/ REQUIRED</span></label>
+                                    <select id="mqtt-lab-primary-interest" name="primary_interest" required>
+                                        <option value="">Select an area of interest</option>
+                                        <option value="Automotive Telematics">Automotive Telematics</option>
+                                        <option value="Embedded Software">Embedded Software</option>
+                                        <option value="Vehicle Networking">Vehicle Networking</option>
+                                        <option value="Automation &amp; Testing">Automation &amp; Testing</option>
+                                        <option value="General Engineering">General Engineering</option>
+                                    </select>
+                                </div>
+                                <div class="mqtt-lab-field mqtt-lab-field-full">
+                                    <label for="mqtt-lab-visitor-message">MESSAGE <span>/ OPTIONAL</span></label>
+                                    <textarea id="mqtt-lab-visitor-message" name="message" maxlength="500"
+                                        placeholder="Anything specific you would like to explore?"></textarea>
+                                    <small id="mqtt-lab-message-counter">0 / 500</small>
+                                </div>
+                            </div>
+
+                            <div class="mqtt-lab-actions">
+                                <button class="mqtt-lab-submit" id="mqtt-lab-send-button" type="submit" disabled>
+                                    INITIALIZE SESSION →
+                                </button>
+                                <span class="mqtt-lab-hint" id="mqtt-lab-send-hint">
+                                    Activate the lab to establish an MQTT connection.
+                                </span>
+                            </div>
+                        </form>
+
+                        <div class="mqtt-lab-response" id="mqtt-lab-response" role="status" aria-live="polite">
+                            <h5 class="mqtt-lab-response-title" id="mqtt-lab-response-title"></h5>
+                            <p class="mqtt-lab-response-message" id="mqtt-lab-response-message"></p>
+                            <div id="mqtt-lab-configuration"></div>
+                            <p class="mqtt-lab-server-note" id="mqtt-lab-server-note"></p>
+                            <section class="mqtt-lab-intelligence" id="mqtt-lab-intelligence"
+                                aria-labelledby="mqtt-lab-intelligence-title">
+                                <h5 class="mqtt-lab-intel-label" id="mqtt-lab-intelligence-title">
+                                    INDUSTRY INTELLIGENCE / LIVE FEED
+                                </h5>
+                                <p class="mqtt-lab-intel-headline" id="mqtt-lab-intel-headline"></p>
+                                <p class="mqtt-lab-intel-summary" id="mqtt-lab-intel-summary"></p>
+                                <p class="mqtt-lab-intel-meta" id="mqtt-lab-intel-meta"></p>
+                                <a class="mqtt-lab-intel-link" id="mqtt-lab-intel-link"
+                                    href="#" target="_blank" rel="noopener noreferrer">
+                                    READ ORIGINAL ARTICLE ↗
+                                </a>
+                            </section>
+                        </div>
+                    </section>
+                </section>
+
+                <div class="mqtt-edu-topbar">
+                    <div>
+                        <p class="mqtt-edu-kicker">NETWORK SIMULATOR / AUTOMOTIVE TELEMATICS</p>
+                        <p class="mqtt-edu-disclosure">
+                            CAN frames are not sent directly over MQTT. The TCU processes vehicle data
+                            and publishes application-level messages.
+                        </p>
+                    </div>
+                    <div class="mqtt-edu-mode-control">
+                        <label for="mqtt-edu-mode">TRANSPORT MODE</label>
+                        <select id="mqtt-edu-mode">
+                            <option value="simulation">SIMULATION MODE</option>
+                            <option value="live" disabled>LIVE MQTT / NOT CONFIGURED</option>
+                        </select>
+                        <span class="mqtt-edu-state" id="mqtt-edu-state" data-state="simulation"
+                            role="status" aria-live="polite">SIMULATION / NO BROKER TRAFFIC</span>
+                    </div>
+                </div>
+
+                <section class="mqtt-edu-scenarios" aria-labelledby="mqtt-edu-scenarios-title">
+                    <div class="mqtt-edu-panel-heading">
+                        <div>
+                            <p class="mqtt-edu-section-index">02 / AUTOMOTIVE SCENARIOS</p>
+                            <h3 id="mqtt-edu-scenarios-title">Load a message flow</h3>
+                        </div>
+                        <p>Load a scenario, then publish or subscribe to run it.</p>
+                    </div>
+                    <div class="mqtt-edu-scenario-grid">
+                        <button class="mqtt-edu-scenario" type="button" data-mqtt-scenario="telemetry">
+                            <span>01 / UPLINK</span><b>Vehicle telemetry</b>
+                            <small>Speed, ignition and location</small>
+                        </button>
+                        <button class="mqtt-edu-scenario" type="button" data-mqtt-scenario="remote-command">
+                            <span>02 / DOWNLINK</span><b>Remote command</b>
+                            <small>Illustrative lock command only</small>
+                        </button>
+                        <button class="mqtt-edu-scenario" type="button" data-mqtt-scenario="health">
+                            <span>03 / DIAGNOSTICS</span><b>Vehicle health</b>
+                            <small>DTC and ECU health status</small>
+                        </button>
+                        <button class="mqtt-edu-scenario" type="button" data-mqtt-scenario="fleet">
+                            <span>04 / FLEET</span><b>Fleet monitoring</b>
+                            <small>One filter, multiple vehicle IDs</small>
+                        </button>
+                    </div>
+                    <p class="mqtt-edu-safety-note">
+                        Remote command payloads are illustrative and never control a real vehicle.
+                    </p>
+                </section>
+
+                <div class="mqtt-edu-tools-grid">
+                    <section class="mqtt-edu-panel" aria-labelledby="mqtt-edu-publisher-title">
+                        <div class="mqtt-edu-panel-heading">
+                            <div>
+                                <p class="mqtt-edu-section-index">03 / UPLINK</p>
+                                <h3 id="mqtt-edu-publisher-title">Publisher</h3>
+                            </div>
+                            <span class="mqtt-edu-chip">LOGICAL SOURCE</span>
+                        </div>
+                        <div class="mqtt-edu-fields">
+                            <div class="mqtt-edu-field">
+                                <label for="mqtt-edu-publisher-client">PUBLISHER CLIENT LABEL</label>
+                                <input id="mqtt-edu-publisher-client" value="tcu-publisher" maxlength="48">
+                            </div>
+                            <div class="mqtt-edu-field mqtt-edu-field-topic">
+                                <label for="mqtt-edu-publish-topic">PUBLISH TOPIC</label>
+                                <input id="mqtt-edu-publish-topic" value="vehicle/TCU001/telemetry/speed"
+                                    maxlength="128" autocomplete="off">
+                            </div>
+                            <div class="mqtt-edu-field">
+                                <label for="mqtt-edu-publish-qos">QOS</label>
+                                <select id="mqtt-edu-publish-qos">
+                                    <option value="0">0 / AT MOST ONCE</option>
+                                    <option value="1" selected>1 / AT LEAST ONCE</option>
+                                    <option value="2">2 / EXACTLY ONCE</option>
+                                </select>
+                            </div>
+                            <label class="mqtt-edu-retain">
+                                <input id="mqtt-edu-retain" type="checkbox">
+                                <span>RETAIN MESSAGE</span>
+                            </label>
+                            <div class="mqtt-edu-field mqtt-edu-field-full">
+                                <label for="mqtt-edu-payload">JSON PAYLOAD <span id="mqtt-edu-payload-count">0 / 8192</span></label>
+                                <textarea id="mqtt-edu-payload" maxlength="8192" spellcheck="false"
+                                    rows="7"></textarea>
+                            </div>
+                        </div>
+                        <div class="mqtt-edu-actions">
+                            <button class="mqtt-edu-primary" id="mqtt-edu-publish" type="button">PUBLISH MESSAGE <b>↗</b></button>
+                            <span class="mqtt-edu-action-hint" id="mqtt-edu-publish-hint">SIMULATED / NO BROKER TRAFFIC</span>
+                        </div>
+                    </section>
+
+                    <section class="mqtt-edu-panel" aria-labelledby="mqtt-edu-subscriber-title">
+                        <div class="mqtt-edu-panel-heading">
+                            <div>
+                                <p class="mqtt-edu-section-index">04 / DOWNLINK</p>
+                                <h3 id="mqtt-edu-subscriber-title">Subscriber</h3>
+                            </div>
+                            <span class="mqtt-edu-chip">LOGICAL RECEIVER</span>
+                        </div>
+                        <div class="mqtt-edu-fields">
+                            <div class="mqtt-edu-field">
+                                <label for="mqtt-edu-subscriber-client">SUBSCRIBER CLIENT LABEL</label>
+                                <input id="mqtt-edu-subscriber-client" value="fleet-dashboard" maxlength="48">
+                            </div>
+                            <div class="mqtt-edu-field mqtt-edu-field-topic">
+                                <label for="mqtt-edu-subscribe-filter">TOPIC FILTER</label>
+                                <input id="mqtt-edu-subscribe-filter" value="vehicle/+/status/#"
+                                    maxlength="128" autocomplete="off">
+                            </div>
+                            <div class="mqtt-edu-field">
+                                <label for="mqtt-edu-subscribe-qos">QOS</label>
+                                <select id="mqtt-edu-subscribe-qos">
+                                    <option value="0">0 / AT MOST ONCE</option>
+                                    <option value="1" selected>1 / AT LEAST ONCE</option>
+                                    <option value="2">2 / EXACTLY ONCE</option>
+                                </select>
+                            </div>
+                            <div class="mqtt-edu-field mqtt-edu-field-button">
+                                <label aria-hidden="true">&nbsp;</label>
+                                <button class="mqtt-edu-secondary" id="mqtt-edu-subscribe" type="button">ADD SUBSCRIPTION</button>
+                            </div>
+                        </div>
+                        <div class="mqtt-edu-subscriptions" id="mqtt-edu-subscriptions"
+                            aria-live="polite" aria-label="Active subscriptions"></div>
+                        <p class="mqtt-edu-safety-note">
+                            Live mode subscribes this browser MQTT client; these labels describe logical actors in the diagram.
+                        </p>
+                        <div class="mqtt-edu-deliveries">
+                            <p class="mqtt-edu-section-index">MATCHED DELIVERIES</p>
+                            <div class="mqtt-edu-delivery-list" id="mqtt-edu-deliveries"
+                                aria-live="polite"></div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="mqtt-edu-tools-grid mqtt-edu-learning-grid">
+                    <section class="mqtt-edu-panel" aria-labelledby="mqtt-edu-topics-title">
+                        <div class="mqtt-edu-panel-heading">
+                            <div>
+                                <p class="mqtt-edu-section-index">05 / TOPIC EXPLORER</p>
+                                <h3 id="mqtt-edu-topics-title">Understand the hierarchy</h3>
+                            </div>
+                        </div>
+                        <div class="mqtt-edu-field">
+                            <label for="mqtt-edu-topic-sample">SAMPLE AUTOMOTIVE TOPIC</label>
+                            <select id="mqtt-edu-topic-sample">
+                                <option value="vehicle/TCU001/telemetry/speed">vehicle/TCU001/telemetry/speed</option>
+                                <option value="vehicle/TCU001/telemetry/location">vehicle/TCU001/telemetry/location</option>
+                                <option value="vehicle/TCU001/status/ignition">vehicle/TCU001/status/ignition</option>
+                                <option value="vehicle/TCU001/status/health">vehicle/TCU001/status/health</option>
+                                <option value="vehicle/TCU001/diagnostics/dtc">vehicle/TCU001/diagnostics/dtc</option>
+                                <option value="vehicle/TCU001/command/lock">vehicle/TCU001/command/lock</option>
+                                <option value="vehicle/TCU001/command/configuration">vehicle/TCU001/command/configuration</option>
+                            </select>
+                        </div>
+                        <button class="mqtt-edu-secondary mqtt-edu-apply-topic" id="mqtt-edu-apply-topic"
+                            type="button">USE IN PUBLISHER</button>
+                        <div class="mqtt-edu-topic-trail" id="mqtt-edu-topic-trail"
+                            aria-label="Topic hierarchy segments"></div>
+                        <p class="mqtt-edu-topic-note" id="mqtt-edu-topic-note"></p>
+                        <div class="mqtt-edu-wildcards">
+                            <div><code>vehicle/#</code><span>All remaining levels under vehicle</span></div>
+                            <div><code>vehicle/+/telemetry/speed</code><span>One vehicle ID at this level</span></div>
+                            <div><code>vehicle/TCU001/#</code><span>All topics for TCU001</span></div>
+                            <div><code>vehicle/TCU001/telemetry/+</code><span>One telemetry item</span></div>
+                        </div>
+                        <p class="mqtt-edu-topic-note">
+                            <b>+</b> matches exactly one level. <b>#</b> matches zero or more remaining levels
+                            and must be the final filter level. Wildcards are not valid in published topic names.
+                        </p>
+                    </section>
+
+                    <section class="mqtt-edu-panel" aria-labelledby="mqtt-edu-qos-title">
+                        <div class="mqtt-edu-panel-heading">
+                            <div>
+                                <p class="mqtt-edu-section-index">06 / DELIVERY SEMANTICS</p>
+                                <h3 id="mqtt-edu-qos-title">Quality of Service</h3>
+                            </div>
+                        </div>
+                        <div class="mqtt-edu-qos-cards">
+                            <button type="button" class="mqtt-edu-qos-card" data-mqtt-qos="0">
+                                <b>QoS 0</b><strong>AT MOST ONCE</strong>
+                                <span>Fire and forget; no delivery acknowledgement.</span>
+                            </button>
+                            <button type="button" class="mqtt-edu-qos-card active" data-mqtt-qos="1">
+                                <b>QoS 1</b><strong>AT LEAST ONCE</strong>
+                                <span>PUBACK confirms broker receipt; duplicates are possible.</span>
+                            </button>
+                            <button type="button" class="mqtt-edu-qos-card" data-mqtt-qos="2">
+                                <b>QoS 2</b><strong>EXACTLY ONCE</strong>
+                                <span>PUBLISH, PUBREC, PUBREL, PUBCOMP; more protocol overhead.</span>
+                            </button>
+                        </div>
+                        <p class="mqtt-edu-qos-disclosure">
+                            MQTT QoS covers protocol delivery, not application business processing.
+                            A PUBACK does not mean the backend completed its work.
+                        </p>
+                    </section>
+                </div>
+
+                <section class="mqtt-edu-panel mqtt-edu-packet-panel" aria-labelledby="mqtt-edu-packets-title">
+                    <div class="mqtt-edu-panel-heading">
+                        <div>
+                            <p class="mqtt-edu-section-index">07 / EDUCATIONAL VIEW — NOT RAW WIRE CAPTURE</p>
+                            <h3 id="mqtt-edu-packets-title">Packet inspector</h3>
+                        </div>
+                    </div>
+                    <div class="mqtt-edu-packet-controls">
+                        <label for="mqtt-edu-packet-select">INSPECT OPERATION</label>
+                        <select id="mqtt-edu-packet-select">
+                            <option>CONNECT</option>
+                            <option>CONNACK</option>
+                            <option>SUBSCRIBE</option>
+                            <option>SUBACK</option>
+                            <option selected>PUBLISH</option>
+                            <option>PUBACK</option>
+                            <option>PUBREC</option>
+                            <option>PUBREL</option>
+                            <option>PUBCOMP</option>
+                            <option>PINGREQ</option>
+                            <option>PINGRESP</option>
+                            <option>DISCONNECT</option>
+                        </select>
+                    </div>
+                    <div class="mqtt-edu-packet-list" id="mqtt-edu-packets" aria-live="polite"></div>
+                    <p class="mqtt-edu-packet-note" id="mqtt-edu-packet-note">
+                        Simplified protocol sequence; packet bytes are not captured by this webpage.
+                    </p>
+                </section>
+
+                <section class="mqtt-edu-console-panel" aria-labelledby="mqtt-edu-console-title">
+                    <div class="mqtt-edu-console-head">
+                        <div>
+                            <p class="mqtt-edu-section-index">08 / EVENT TRACE</p>
+                            <h3 id="mqtt-edu-console-title">Communication console</h3>
+                        </div>
+                        <div class="mqtt-edu-console-actions">
+                            <span id="mqtt-edu-console-count">0 EVENTS</span>
+                            <button class="mqtt-edu-clear" id="mqtt-edu-clear" type="button">CLEAR</button>
+                        </div>
+                    </div>
+                    <div class="mqtt-edu-console" id="mqtt-edu-console" role="log"
+                        aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+                </section>
+            </div>
+
+            </section>
+
         </section>
 
         <!-- CONTACT -->
@@ -1542,6 +1911,7 @@
     <script src="script.js"></script>
     <script src="mqtt-lab-config.js"></script>
     <script src="mqtt-lab.js"></script>
+    <script src="mqtt-network-playground.js"></script>
 </body>
 
 </html>

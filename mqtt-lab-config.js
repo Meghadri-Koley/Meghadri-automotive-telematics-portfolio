@@ -12,11 +12,13 @@
   window.MK_MQTT_LAB_CONFIG = {
     local: {
       brokerUrl: "ws://127.0.0.1:9001",
-      readinessUrl: ""
+      readinessUrl: "",
+      playgroundBrokerUrl: "ws://127.0.0.1:9001"
     },
     production: {
       brokerUrl: "",
-      readinessUrl: ""
+      readinessUrl: "",
+      playgroundBrokerUrl: ""
     }
   };
 })();

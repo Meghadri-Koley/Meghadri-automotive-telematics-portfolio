@@ -4,11 +4,11 @@ A responsive, single-page portfolio focused on automotive telematics, embedded s
 
 ## Run locally
 
-Open `index.html` in a modern browser to explore the static portfolio. The MQTT Lab requires an HTTP origin and the local broker/backend services described below; opening the page with `file://` leaves the Lab disconnected.
+Open `index.html` in a modern browser to explore the static portfolio and the local educational simulator. Live MQTT registration and broker mode require an HTTP origin; registration also needs the local broker/backend services described below. Opening the page with `file://` leaves those live workflows disconnected.
 
 ## MQTT Lab
 
-The Lab is part of the portfolio page and initializes MQTT.js only when its section is reached or activated. It uses the existing browser registration contract:
+The real registration workbench initializes MQTT.js only when it is reached or activated. The educational simulator stays disconnected unless its explicitly configured live mode is selected. The registration workflow uses the existing browser contract:
 
 - Publish registration to `portfolio/tcu/registration` with QoS 1.
 - Subscribe to the session-specific downlink, backend heartbeat, and backend availability topics.
@@ -35,6 +35,14 @@ The current backend has a `/ready` endpoint but no separate wake-up API. The fir
 The portfolio remains a static GitHub Pages site; the local Python HTTP server is not a production dependency. Keep credentials and secrets out of the frontend. Production requires a TLS/WSS broker, an approved client-authentication/token flow, topic ACLs limited to registration and the Lab's required subscriptions, and broker/backend rate and payload-size limits. Client credential provisioning is not implemented; do not add static secrets to this repository. UUIDs identify sessions and correlate messages; they are not authentication. The frontend does not publish to arbitrary topics or fetch Industry Intelligence feeds.
 
 MQTT.js is loaded from its pinned CDN URL with Subresource Integrity only after Lab activation. The backend, broker, and production WSS endpoint are not deployed or configured by this site.
+
+### MQTT Network Playground
+
+The MQTT Network Playground is part of the portfolio's Playground section. Its vehicle-to-cloud architecture diagram is followed by the live registration workflow, then the educational simulator. The simulator starts in simulation mode: topic matching, retained-message behavior, QoS sequences, event traces, and diagram routing are local to the page and do not send MQTT packets.
+
+Live mode is opt-in. Local development is configured for `ws://127.0.0.1:9001`; keep this endpoint loopback-only. Production requires an explicitly configured `production.playgroundBrokerUrl` using `wss://`; it is blank by default, with no localhost fallback or invented public broker endpoint. Live publish topics and subscription filters are restricted in the frontend to the `vehicle/` namespace. The playground uses a distinct browser MQTT client and does not publish to the registration topics or reuse the registration session.
+
+The publisher and subscriber client labels describe the logical actors in the diagram; live transport uses a unique browser client ID. Before enabling production, configure broker-side authentication, TLS/WSS, topic ACLs limited to the required vehicle topics, rate limits, and payload-size limits. This site does not configure credentials or authenticate with UUIDs; do not expose an anonymously accessible broker publicly. The message inspector presents educational protocol sequences rather than capturing MQTT packet bytes. The production endpoint remains unconfigured by default.
 
 ## Contact
 
