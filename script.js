@@ -127,7 +127,15 @@
   const transition = $("#accent-transition");
   const transitionLabel = $("#transition-label");
   const fotaOffer = $("#fota-offer");
+  const fotaOfferHeading = $("#fota-offer-heading");
+  const fotaOfferCopy = $("#fota-offer-copy");
+  const fotaOfferEyebrow = $("#fota-offer-eyebrow");
+  const fotaInstallLabel = $("#fota-install-label");
+  const fotaPackageId = $("#fota-package-id");
+  const fotaCampaignId = $("#fota-campaign-id");
   const fotaConsole = $("#fota-console");
+  const fotaConsoleTitle = $("#fota-console-title");
+  const fotaVersion = $("#fota-version");
 
   const enterButton = $("#enter-portfolio");
   const themeButton = $("#header-theme");
@@ -135,7 +143,9 @@
   const fotaInstallButton = $("#fota-install");
   const fotaLaterButton = $("#fota-later");
   const fotaPendingButton = $("#fota-pending");
-  const contactFotaEnd = $("#contact-fota-end");
+  const fotaPendingLabel = $("#fota-pending-label");
+  const fotaDowngradeButton = $("#fota-downgrade");
+  const fotaDowngradeStatus = $("#fota-downgrade-status");
 
   const bootOutput = $("#boot-output");
   const progressBar = $("#boot-progress");
@@ -231,6 +241,14 @@
 
   if (!validAccents.includes(selectedAccent)) {
     selectedAccent = "mint";
+  }
+
+  let fotaOriginalAccent = readPreference(
+    "mk-fota-original-accent",
+    selectedAccent === "burgundy" ? "mint" : selectedAccent
+  );
+  if (!["mint", "blue", "amber", "violet"].includes(fotaOriginalAccent)) {
+    fotaOriginalAccent = "mint";
   }
 
   if (!validRoles.includes(selectedRole)) {
@@ -555,8 +573,6 @@
           }
         }
 
-        window.setTimeout(checkContactEnd, 900);
-
       }, 450);
 
     }, 450);
@@ -793,48 +809,65 @@
 
   let fotaRunning = false;
   let fotaLogSequence = 0;
-  let fotaEndReached = false;
-  let fotaOfferShownThisSession = false;
+  let fotaOperation = "update";
 
-  function showFotaOffer(force = false) {
+  function showFotaOffer(operation = "update") {
     if (
-      fotaInstalled ||
       body.dataset.stage !== "portfolio" ||
-      (!force && (
-        !fotaEndReached ||
-        fotaDeferredThisSession ||
-        fotaOfferShownThisSession
-      )) ||
       !fotaOffer ||
       typeof fotaOffer.showModal !== "function"
     ) {
       return;
     }
 
-    fotaOfferShownThisSession = true;
+    fotaOperation = operation;
+    const isDowngrade = operation === "downgrade";
+    fotaOfferHeading.textContent = isDowngrade
+      ? "Restore the original interface."
+      : "A fresh cabin interface.";
+    fotaOfferCopy.textContent = isDowngrade
+      ? "This simulated FOTA downgrade restores the original accent palette and removes the Burgundy / Cream interface added by the firmware update."
+      : "This simulated firmware update adds a Burgundy / Cream display theme to the portfolio interface and unlocks it in the accent choices.";
+    fotaOfferEyebrow.textContent = isDowngrade
+      ? "FIRMWARE ROLLBACK PACKAGE"
+      : "CONNECTED INTERFACE PACKAGE";
+    fotaInstallLabel.textContent = isDowngrade
+      ? "Run firmware downgrade"
+      : "Run firmware update";
+    fotaPackageId.textContent = isDowngrade
+      ? "MK-HMI-BASE / DEMO"
+      : "MK-HMI-04.28 / DEMO";
+    fotaCampaignId.textContent = isDowngrade
+      ? "ROLLBACK / BASELINE"
+      : "CAMPAIGN 04.28";
+    fotaConsoleTitle.textContent = isDowngrade
+      ? "TCU firmware downgrade sequence"
+      : "TCU firmware update sequence";
+    fotaVersion.textContent = isDowngrade ? "BASE" : "04.28";
+    fotaProgress.setAttribute(
+      "aria-label",
+      isDowngrade
+        ? "Simulated firmware downgrade progress"
+        : "Simulated firmware update progress"
+    );
+    $("#fota-offer-state").textContent = "Ready to simulate.";
+
     fotaOffer.showModal();
     fotaInstallButton.focus();
   }
 
   function updateFotaPendingButton() {
-    if (!fotaPendingButton) return;
+    if (!fotaPendingButton || !fotaPendingLabel) return;
 
-    fotaPendingButton.hidden =
-      !fotaDeferredThisSession || fotaInstalled;
-  }
-
-  function checkContactEnd() {
-    if (!contactFotaEnd) return;
-
-    const bounds = contactFotaEnd.getBoundingClientRect();
-    const isVisible =
-      bounds.top <= window.innerHeight && bounds.bottom >= 0;
-
-    fotaEndReached = isVisible;
-
-    if (isVisible) {
-      showFotaOffer();
-    }
+    fotaPendingLabel.textContent = fotaInstalled
+      ? "REPLAY FIRMWARE UPDATE ↗"
+      : fotaDeferredThisSession
+        ? "RESUME FIRMWARE UPDATE ↗"
+        : "START FIRMWARE UPDATE ↗";
+    fotaDowngradeButton.disabled = !fotaInstalled;
+    fotaDowngradeStatus.textContent = fotaInstalled
+      ? "DOWNGRADE RESTORES THE ORIGINAL PALETTE STORED BEFORE THE UPDATE"
+      : "DOWNGRADE BECOMES AVAILABLE AFTER A FIRMWARE UPDATE";
   }
 
   function deferFotaOffer() {
@@ -988,7 +1021,17 @@
   function persistFotaUnlock() {
     let persisted = true;
 
+    if (!fotaInstalled && selectedAccent !== "burgundy") {
+      fotaOriginalAccent = selectedAccent;
+    }
+
     try {
+      if (!localStorage.getItem("mk-fota-original-accent")) {
+        localStorage.setItem(
+          "mk-fota-original-accent",
+          fotaOriginalAccent
+        );
+      }
       localStorage.setItem("mk-fota-installed", "true");
     } catch (error) {
       persisted = false;
@@ -1013,9 +1056,52 @@
     return persisted;
   }
 
-  async function runFotaUpdate() {
+  function persistFotaDowngrade() {
+    const savedAccent = readPreference(
+      "mk-fota-original-accent",
+      fotaOriginalAccent
+    );
+    const accent =
+      validAccents.includes(savedAccent) && savedAccent !== "burgundy"
+        ? savedAccent
+        : "mint";
+    let persisted = true;
+
+    try {
+      localStorage.setItem("mk-fota-installed", "false");
+      localStorage.setItem("mk-accent", accent);
+    } catch (error) {
+      persisted = false;
+    }
+
+    fotaOriginalAccent = accent;
+    fotaInstalled = false;
+    const burgundyIndex = validAccents.indexOf("burgundy");
+    if (burgundyIndex >= 0) {
+      validAccents.splice(burgundyIndex, 1);
+    }
+
+    fotaDeferredThisSession = false;
+    try {
+      sessionStorage.removeItem("mk-fota-deferred");
+    } catch (error) {
+      fotaDeferredThisSession = false;
+    }
+
+    updateAccentButtons();
+    updateFotaPendingButton();
+
+    return { persisted, accent };
+  }
+
+  async function runFotaSequence() {
     if (fotaRunning) return;
 
+    const isDowngrade = fotaOperation === "downgrade";
+    const packageId = isDowngrade
+      ? "MK-HMI-BASE / DEMO"
+      : "MK-HMI-04.28 / DEMO";
+    const targetSlot = isDowngrade ? "A" : "B";
     fotaRunning = true;
     fotaLogSequence = 0;
     fotaLog.textContent = "";
@@ -1025,36 +1111,52 @@
     fotaConsole.showModal();
 
     appendFotaLog("UART session opened / local simulation only");
-    appendFotaLog("FOTAManager::campaign received id=MK-DEMO-042");
+    appendFotaLog(
+      isDowngrade
+        ? "FOTAManager::rollback campaign received id=MK-ROLLBACK-BASE"
+        : "FOTAManager::campaign received id=MK-DEMO-042"
+    );
     await runFotaReadiness();
 
     await runFotaPhase("PACKAGE DOWNLOAD", 0, 42, 2600, [
-      "UpdateAgent::compatibility profile=TCU_SIM result=PASS",
+      isDowngrade
+        ? "UpdateAgent::rollback profile=TCU_SIM result=PASS"
+        : "UpdateAgent::compatibility profile=TCU_SIM result=PASS",
       "DownloadManager::transport=HTTPS mode=SIMULATED",
       "ManifestVerifier::signature valid algorithm=ECDSA_P256",
       "ChunkReceiver::block 0001/0016 crc=PASS",
-      "TransferMonitor::payload received bytes=2,048,000",
+      isDowngrade
+        ? "TransferMonitor::rollback payload received bytes=2,048,000"
+        : "TransferMonitor::payload received bytes=2,048,000",
       "FOTAManager::download complete status=VERIFIED"
     ]);
 
     await runFotaPhase("PACKAGE VERIFICATION", 42, 54, 1100, [
       "PayloadVerifier::SHA256 digest match",
-      "DependencyResolver::target package MK-HMI-04.28",
+      `DependencyResolver::target package ${packageId}`,
       "VersionController::compatibility check complete"
     ]);
 
     await runFotaPhase("A/B SLOT INSTALLATION", 54, 90, 3000, [
-      "SlotManager::inactive partition B selected",
-      "ImageInstaller::write bundle=MK-HMI-04.28-DEMO",
-      "PaletteService::stage asset=burgundy-cream",
+      isDowngrade
+        ? "SlotManager::rollback target slot A selected"
+        : "SlotManager::inactive partition B selected",
+      isDowngrade
+        ? "ImageInstaller::restore bundle=MK-HMI-BASE-DEMO"
+        : "ImageInstaller::write bundle=MK-HMI-04.28-DEMO",
+      isDowngrade
+        ? "PaletteService::restore asset=original-accent"
+        : "PaletteService::stage asset=burgundy-cream",
       "ConfigMigrator::schema compatibility=PASS",
       "FlashWriter::chunk verification crc32=PASS",
-      "BootControl::pending slot set to B",
+      `BootControl::pending slot set to ${targetSlot}`,
       "UpdateOrchestrator::install checkpoint=90%"
     ]);
 
     appendFotaLog("FOTAManager::handoff to BootControl");
-    appendFotaLog("BootControl::restart requested reason=FOTA_DEMO");
+    appendFotaLog(
+      `BootControl::restart requested reason=${isDowngrade ? "FOTA_ROLLBACK" : "FOTA_DEMO"}`
+    );
     fotaPhase.textContent = "REBOOT / BOOT HEALTH CHECK";
     fotaConsoleState.textContent = "TCU REBOOTING";
     fotaRebootCurtain.setAttribute("aria-hidden", "false");
@@ -1064,12 +1166,14 @@
 
     fotaConsole.classList.remove("rebooting");
     fotaRebootCurtain.setAttribute("aria-hidden", "true");
-    appendFotaLog("BootHealthMonitor::slot B startup=OK");
+    appendFotaLog(`BootHealthMonitor::slot ${targetSlot} startup=OK`);
     appendFotaLog("NetworkService::vehicle bus status=SIMULATED");
 
     await runFotaPhase("POST-BOOT VALIDATION", 90, 98, 1400, [
       "FOTAManager::post-boot validation=PASS",
-      "InterfaceService::theme asset burgundy-cream=READY",
+      isDowngrade
+        ? "InterfaceService::theme asset original-accent=READY"
+        : "InterfaceService::theme asset burgundy-cream=READY",
       "HealthMonitor::critical checks=PASS"
     ]);
 
@@ -1078,18 +1182,26 @@
       "UpdateOrchestrator::campaign complete result=SUCCESS"
     ]);
 
-    const persisted = persistFotaUnlock();
+    const result = isDowngrade
+      ? persistFotaDowngrade()
+      : { persisted: persistFotaUnlock(), accent: "burgundy" };
 
     appendFotaLog(
-      persisted
-        ? "PaletteRegistry::Burgundy-Cream available after reload"
+      result.persisted
+        ? isDowngrade
+          ? "PaletteRegistry::original accent restored; Burgundy-Cream removed"
+          : "PaletteRegistry::Burgundy-Cream available after reload"
         : "Storage unavailable::palette unlock is for this session only"
     );
-    fotaPhase.textContent = persisted
-      ? "UPDATE COMPLETE"
+    fotaPhase.textContent = result.persisted
+      ? isDowngrade
+        ? "DOWNGRADE COMPLETE"
+        : "UPDATE COMPLETE"
       : "COMPLETE / SAVE UNAVAILABLE";
-    fotaConsoleState.textContent = persisted
-      ? "INSTALLATION COMPLETE"
+    fotaConsoleState.textContent = result.persisted
+      ? isDowngrade
+        ? "DOWNGRADE COMPLETE"
+        : "INSTALLATION COMPLETE"
       : "SESSION ONLY";
 
     await new Promise(resolve => window.setTimeout(resolve, 900));
@@ -1098,18 +1210,26 @@
     fotaConsole.classList.remove("rebooting");
     fotaRunning = false;
     changeAccentTo(
-      "burgundy",
-      "FOTA COMPLETE · BURGUNDY / CREAM ENABLED"
+      result.accent,
+      isDowngrade
+        ? "FOTA DOWNGRADE · ORIGINAL PALETTE RESTORED"
+        : "FOTA COMPLETE · BURGUNDY / CREAM ENABLED"
     );
   }
 
   if (fotaInstallButton && fotaOffer && fotaConsole) {
-    fotaInstallButton.addEventListener("click", runFotaUpdate);
+    fotaInstallButton.addEventListener("click", runFotaSequence);
     fotaLaterButton.addEventListener("click", deferFotaOffer);
 
     if (fotaPendingButton) {
       fotaPendingButton.addEventListener("click", () => {
-        showFotaOffer(true);
+        showFotaOffer("update");
+      });
+    }
+
+    if (fotaDowngradeButton) {
+      fotaDowngradeButton.addEventListener("click", () => {
+        showFotaOffer("downgrade");
       });
     }
 
@@ -1123,21 +1243,6 @@
     });
 
     updateFotaPendingButton();
-
-    if ("IntersectionObserver" in window && contactFotaEnd) {
-      const contactFotaObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.target === contactFotaEnd) checkContactEnd();
-        });
-      });
-
-      contactFotaObserver.observe(contactFotaEnd);
-    } else if (contactFotaEnd) {
-      window.addEventListener("scroll", checkContactEnd, {
-        passive: true
-      });
-      checkContactEnd();
-    }
   }
 
 

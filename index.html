@@ -438,27 +438,30 @@
     <dialog class="fota-dialog fota-offer" id="fota-offer" aria-labelledby="fota-offer-title">
         <div class="fota-offer-panel">
             <div class="fota-dialog-topline">
-                <span><i aria-hidden="true"></i> VEHICLE SOFTWARE / UPDATE AVAILABLE</span>
-                <span>CAMPAIGN 04.28</span>
+                <span><i aria-hidden="true"></i> VEHICLE SOFTWARE / FOTA CAMPAIGN</span>
+                <span id="fota-campaign-id">CAMPAIGN 04.28</span>
             </div>
 
-            <p class="eyebrow">CONNECTED INTERFACE PACKAGE</p>
-            <h2 id="fota-offer-title">A fresh cabin interface.<br><em>Ready to install.</em></h2>
-            <p class="fota-offer-copy">
+            <p class="eyebrow" id="fota-offer-eyebrow">CONNECTED INTERFACE PACKAGE</p>
+            <h2 id="fota-offer-title">
+                <span id="fota-offer-heading">A fresh cabin interface.</span><br>
+                <em id="fota-offer-state">Ready to simulate.</em>
+            </h2>
+            <p class="fota-offer-copy" id="fota-offer-copy">
                 This simulated FOTA update adds a Burgundy / Cream display theme
                 to the portfolio interface. The new palette will appear in your
                 accent choices after installation.
             </p>
 
             <div class="fota-package">
-                <span>PACKAGE</span><b>MK-HMI-04.28 / DEMO</b>
+                <span>PACKAGE</span><b id="fota-package-id">MK-HMI-04.28 / DEMO</b>
                 <span>DELIVERY</span><b>SIMULATED FOTA</b>
                 <span>VEHICLE CONNECTION</span><b>NONE / LOCAL PREVIEW</b>
             </div>
 
             <div class="fota-offer-actions">
                 <button class="fota-button fota-button-primary" id="fota-install" type="button">
-                    Install update <span>↗</span>
+                    <span id="fota-install-label">Run firmware update</span> <span>↗</span>
                 </button>
                 <button class="fota-button fota-button-quiet" id="fota-later" type="button">
                     Ask later
@@ -483,7 +486,7 @@
                     <p class="eyebrow">FIRMWARE TRANSFER / LOCAL DEMO</p>
                     <h2 id="fota-console-title">TCU update sequence</h2>
                 </div>
-                <span class="fota-version">04.28</span>
+                <span class="fota-version" id="fota-version">04.28</span>
             </div>
 
             <div class="fota-progress-meta">
@@ -535,6 +538,7 @@
             <a href="#experience">Experience</a>
             <a href="#toolkit">Toolkit</a>
             <a href="#work">Work</a>
+            <a href="#playground">Playground</a>
             <a href="#contact">Contact</a>
         </nav>
 
@@ -1113,10 +1117,80 @@
             </div>
         </section>
 
+        <!-- INTERACTIVE PLAYGROUND -->
+        <section class="section-shell section-block playground-section" id="playground">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">05 / INTERACTIVE LAB</div>
+                    <p class="playground-kicker">EXPERIMENTAL ENVIRONMENT</p>
+                    <h2>Telematics<br><em>Playground.</em></h2>
+                </div>
+                <p>
+                    Explore the systems that connect, communicate and update
+                    modern vehicles.
+                </p>
+            </div>
+
+            <div class="playground-grid">
+                <article class="lab-card fota-lab-card">
+                    <div class="lab-card-top">
+                        <span class="lab-index">01 / UPDATE SYSTEMS</span>
+                        <span class="lab-status lab-status-ready"><i></i> IMPLEMENTED</span>
+                    </div>
+                    <div class="lab-card-content">
+                        <div class="lab-symbol fota-lab-symbol" aria-hidden="true">
+                            <span>FW</span><i></i><b>↻</b>
+                        </div>
+                        <h3>FOTA Lab</h3>
+                        <p>Firmware Over-the-Air update workflow</p>
+                        <div class="lab-flow" aria-label="FOTA workflow: download, verify, install, reboot">
+                            <span>DOWNLOAD</span><i></i><span>VERIFY</span><i></i><span>INSTALL</span><i></i><span>REBOOT</span>
+                        </div>
+                        <div class="lab-actions">
+                            <button class="fota-pending" id="fota-pending" type="button">
+                                <span><i aria-hidden="true"></i> FIRMWARE UPDATE</span>
+                                <b id="fota-pending-label">START FIRMWARE UPDATE ↗</b>
+                            </button>
+                            <button class="fota-pending fota-downgrade" id="fota-downgrade" type="button"
+                                aria-describedby="fota-downgrade-status" disabled>
+                                <span><i aria-hidden="true"></i> FIRMWARE DOWNGRADE</span>
+                                <b>RESTORE ORIGINAL PALETTE ↗</b>
+                            </button>
+                        </div>
+                        <p class="lab-disclosure" id="fota-downgrade-status">
+                            DOWNGRADE BECOMES AVAILABLE AFTER A FIRMWARE UPDATE
+                        </p>
+                        <p class="lab-disclosure">SIMULATION ONLY / NO VEHICLE OR FIRMWARE CONNECTED</p>
+                    </div>
+                </article>
+
+                <article class="lab-card mqtt-lab-card">
+                    <div class="lab-card-top">
+                        <span class="lab-index">02 / MESSAGE SYSTEMS</span>
+                        <span class="lab-status lab-status-pending"><i></i> IN DEVELOPMENT</span>
+                    </div>
+                    <div class="lab-card-content">
+                        <div class="lab-symbol mqtt-lab-symbol" aria-hidden="true">
+                            <span>MQ</span><i></i><b>↔</b>
+                        </div>
+                        <h3>MQTT Lab</h3>
+                        <p>Live broker connection and message exchange</p>
+                        <div class="mqtt-template" aria-label="MQTT lab preview, in development">
+                            <div class="mqtt-template-top"><span>BROKER SESSION</span><b><i></i> OFFLINE</b></div>
+                            <div class="mqtt-template-row"><span>CLIENT</span><code>vehicle-client</code></div>
+                            <div class="mqtt-template-row"><span>TOPIC</span><code>vehicle/telematics/#</code></div>
+                            <div class="mqtt-template-row"><span>MESSAGE</span><code>awaiting connection…</code></div>
+                        </div>
+                        <p class="lab-disclosure">BROKER CONNECTION AND PUBLISH / SUBSCRIBE TOOLS ARE IN DEVELOPMENT</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <!-- CONTACT -->
         <section class="section-shell section-block contact-section" id="contact">
             <div class="contact-heading">
-                <div class="eyebrow">05 / ESTABLISH CONNECTION</div>
+                <div class="eyebrow">06 / ESTABLISH CONNECTION</div>
                 <h2><span id="contact-heading-lead">Have a system in mind?</span>
                     <em id="contact-heading-accent">Let's connect.</em>
                 </h2>
@@ -1236,10 +1310,6 @@
                         <a href="https://www.linkedin.com/in/meghadri-koley-165018203/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
                         <a href="https://github.com/Meghadri-Koley" target="_blank" rel="noreferrer">GITHUB ↗</a>
                     </div>
-                    <button class="fota-pending" id="fota-pending" type="button" hidden>
-                        <span><i aria-hidden="true"></i> PENDING UPDATE</span>
-                        <b>FOTA / REVIEW ↗</b>
-                    </button>
                 </div>
                 <div class="console-bottom">
                     <span>END-TO-END CONNECTION</span>
@@ -1247,7 +1317,6 @@
                 </div>
             </div>
 
-            <div class="contact-fota-end" id="contact-fota-end" aria-hidden="true"></div>
         </section>
 
     </main>
