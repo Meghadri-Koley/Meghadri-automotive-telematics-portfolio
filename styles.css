@@ -2222,6 +2222,582 @@ a:focus-visible {
   font: 8px/1.7 var(--mono);
 }
 
+.mqtt-lab-card-flow {
+  min-height: 42px;
+  margin-top: 21px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: 7px var(--mono);
+  letter-spacing: .04em;
+}
+
+.mqtt-lab-card-flow span {
+  color: var(--accent-2);
+}
+
+.mqtt-lab-card-flow i {
+  width: 15px;
+  height: 1px;
+  flex: 0 0 15px;
+  background: var(--line-strong);
+}
+
+.mqtt-lab-launch {
+  margin-top: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface-2);
+  color: var(--accent);
+  font: 8px var(--mono);
+  letter-spacing: .04em;
+  text-decoration: none;
+  transition: border-color .2s, background .2s;
+}
+
+.mqtt-lab-launch:hover {
+  border-color: var(--accent);
+  background: var(--surface-3);
+}
+
+.mqtt-lab-launch b {
+  font-size: 14px;
+}
+
+.mqtt-lab-workbench {
+  margin-top: 18px;
+  padding: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: 0 18px 48px var(--shadow);
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+.mqtt-lab-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.mqtt-lab-eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font: 8px var(--mono);
+  letter-spacing: .12em;
+}
+
+.mqtt-lab-header h3 {
+  margin: 10px 0 7px;
+  color: var(--text);
+  font-size: clamp(20px, 2.5vw, 27px);
+  letter-spacing: -.05em;
+}
+
+.mqtt-lab-intro {
+  max-width: 670px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.mqtt-lab-connection {
+  min-width: max-content;
+  padding-top: 7px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font: 8px var(--mono);
+  letter-spacing: .05em;
+}
+
+.mqtt-lab-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--subtle);
+}
+
+.mqtt-lab-dot.online {
+  background: var(--accent);
+  box-shadow: 0 0 9px rgba(var(--accent-rgb), .5);
+}
+
+.mqtt-lab-dot.warning {
+  background: var(--accent-2);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), .35);
+}
+
+.mqtt-lab-flow {
+  margin-top: 18px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: 7px var(--mono);
+  letter-spacing: .04em;
+}
+
+.mqtt-lab-flow span {
+  color: var(--text);
+}
+
+.mqtt-lab-flow b {
+  color: var(--accent-2);
+  font: 11px var(--mono);
+}
+
+.mqtt-lab-toolbar {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mqtt-lab-environment {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: center;
+  font: 7px var(--mono);
+}
+
+.mqtt-lab-environment span {
+  color: var(--subtle);
+}
+
+.mqtt-lab-environment b,
+.mqtt-lab-environment code {
+  min-width: 0;
+  color: var(--muted);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.mqtt-lab-activate,
+.mqtt-lab-submit {
+  min-height: 38px;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--surface-2);
+  color: var(--accent);
+  cursor: pointer;
+  font: 8px var(--mono);
+  letter-spacing: .04em;
+  transition: border-color .2s, background .2s, opacity .2s;
+}
+
+.mqtt-lab-activate:hover:not(:disabled),
+.mqtt-lab-submit:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--surface-3);
+}
+
+.mqtt-lab-activate:disabled,
+.mqtt-lab-submit:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.mqtt-lab-activate b {
+  font-size: 13px;
+}
+
+.mqtt-lab-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mqtt-lab-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+.mqtt-lab-panel-title {
+  margin: 0 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font: 8px var(--mono);
+  letter-spacing: .08em;
+}
+
+.mqtt-lab-panel-title span {
+  color: var(--accent);
+  font-size: 7px;
+}
+
+.mqtt-lab-metric {
+  min-width: 0;
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(90px, .9fr) minmax(0, 1.1fr);
+  gap: 10px;
+  align-items: baseline;
+  font: 8px var(--mono);
+}
+
+.mqtt-lab-metric:first-of-type {
+  margin-top: 0;
+}
+
+.mqtt-lab-metric span {
+  color: var(--subtle);
+}
+
+.mqtt-lab-metric b {
+  min-width: 0;
+  color: var(--text);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.mqtt-lab-metric b.good {
+  color: var(--accent);
+}
+
+.mqtt-lab-metric b.bad {
+  color: #ef7b7b;
+}
+
+.mqtt-lab-metric b.warn {
+  color: var(--accent-2);
+}
+
+.mqtt-lab-terminal {
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.mqtt-lab-terminal-head {
+  padding: 11px 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: 7px var(--mono);
+  letter-spacing: .08em;
+}
+
+.mqtt-lab-log {
+  height: 190px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  color: var(--muted);
+  font: 8px/1.8 var(--mono);
+  scrollbar-color: var(--accent) var(--surface-2);
+}
+
+.mqtt-lab-log-line {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.mqtt-lab-log-time {
+  color: var(--subtle);
+}
+
+.mqtt-lab-log-level-ok {
+  color: var(--accent);
+}
+
+.mqtt-lab-log-level-nok,
+.mqtt-lab-log-level-error {
+  color: #ef7b7b;
+}
+
+.mqtt-lab-log-level-warn {
+  color: var(--accent-2);
+}
+
+.mqtt-lab-log-level-info {
+  color: var(--accent-2);
+}
+
+.mqtt-lab-log-detail {
+  padding-left: 12px;
+  color: var(--subtle);
+  overflow-wrap: anywhere;
+}
+
+.mqtt-lab-registration {
+  margin-top: 12px;
+}
+
+.mqtt-lab-form-intro {
+  margin: -5px 0 17px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.mqtt-lab-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 12px;
+}
+
+.mqtt-lab-field {
+  min-width: 0;
+}
+
+.mqtt-lab-field-full {
+  grid-column: 1 / -1;
+}
+
+.mqtt-lab-field label {
+  margin-bottom: 7px;
+  display: block;
+  color: var(--muted);
+  font: 8px var(--mono);
+  letter-spacing: .04em;
+}
+
+.mqtt-lab-field label span,
+.mqtt-lab-field small {
+  color: var(--subtle);
+  font-size: 7px;
+}
+
+.mqtt-lab-field input,
+.mqtt-lab-field select,
+.mqtt-lab-field textarea {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  font: 10px var(--mono);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.mqtt-lab-field input,
+.mqtt-lab-field select {
+  min-height: 39px;
+  padding: 0 10px;
+}
+
+.mqtt-lab-field textarea {
+  min-height: 82px;
+  padding: 10px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.mqtt-lab-field input:focus,
+.mqtt-lab-field select:focus,
+.mqtt-lab-field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), .12);
+}
+
+.mqtt-lab-field input::placeholder,
+.mqtt-lab-field textarea::placeholder {
+  color: var(--subtle);
+}
+
+.mqtt-lab-field select:invalid {
+  color: var(--muted);
+}
+
+.mqtt-lab-field select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.mqtt-lab-field small {
+  margin-top: 5px;
+  display: block;
+  text-align: right;
+  font: 7px var(--mono);
+}
+
+.mqtt-lab-actions {
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mqtt-lab-hint {
+  color: var(--muted);
+  font: 8px/1.6 var(--mono);
+  text-align: right;
+}
+
+.mqtt-lab-response {
+  display: none;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.mqtt-lab-response.visible {
+  display: block;
+}
+
+.mqtt-lab-response.success {
+  border-color: rgba(var(--accent-rgb), .5);
+}
+
+.mqtt-lab-response.failure {
+  border-color: rgba(239, 123, 123, .55);
+}
+
+.mqtt-lab-response-title {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font: 8px var(--mono);
+  letter-spacing: .08em;
+}
+
+.mqtt-lab-response.failure .mqtt-lab-response-title {
+  color: #ef7b7b;
+}
+
+.mqtt-lab-response-message,
+.mqtt-lab-server-note {
+  margin: 0;
+  color: var(--text);
+  font-size: 10px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.mqtt-lab-server-note {
+  margin-top: 9px;
+  color: var(--muted);
+}
+
+.mqtt-lab-configuration {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mqtt-lab-config-item {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface-2);
+}
+
+.mqtt-lab-config-label {
+  color: var(--subtle);
+  font: 7px var(--mono);
+}
+
+.mqtt-lab-config-value {
+  margin-top: 6px;
+  color: var(--accent);
+  font: 8px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.mqtt-lab-error-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: #ef7b7b;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.mqtt-lab-intelligence {
+  display: none;
+  margin-top: 13px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--surface-2);
+}
+
+.mqtt-lab-intelligence.visible {
+  display: block;
+}
+
+.mqtt-lab-intel-label {
+  margin: 0 0 8px;
+  color: var(--accent-2);
+  font: 7px var(--mono);
+  letter-spacing: .08em;
+}
+
+.mqtt-lab-intel-headline,
+.mqtt-lab-intel-summary {
+  margin: 0;
+  color: var(--text);
+  font-size: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.mqtt-lab-intel-summary {
+  margin-top: 7px;
+  color: var(--muted);
+}
+
+.mqtt-lab-intel-meta {
+  margin: 8px 0 0;
+  color: var(--subtle);
+  font: 7px/1.5 var(--mono);
+}
+
+.mqtt-lab-intel-link {
+  margin-top: 9px;
+  display: inline-block;
+  color: var(--accent);
+  font: 7px var(--mono);
+  text-decoration: none;
+}
+
+.mqtt-lab-intel-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .lab-card {
   min-width: 0;
   overflow: hidden;
@@ -2392,58 +2968,6 @@ a:focus-visible {
   color: var(--subtle);
   font: 7px/1.7 var(--mono);
   letter-spacing: .04em;
-}
-
-.mqtt-template {
-  margin-top: 23px;
-  padding: 13px 14px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--surface-2);
-  font: 8px var(--mono);
-}
-
-.mqtt-template-top,
-.mqtt-template-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.mqtt-template-top {
-  padding-bottom: 11px;
-  color: var(--muted);
-}
-
-.mqtt-template-top b {
-  color: var(--accent-2);
-  font-weight: 500;
-}
-
-.mqtt-template-top b i {
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-right: 5px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.mqtt-template-row {
-  min-height: 29px;
-  border-top: 1px solid var(--line);
-}
-
-.mqtt-template-row span {
-  color: var(--subtle);
-}
-
-.mqtt-template-row code {
-  overflow: hidden;
-  color: var(--muted);
-  text-align: right;
-  text-overflow: ellipsis;
 }
 
 /* =====================================================
@@ -2890,6 +3414,29 @@ a:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .mqtt-lab-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mqtt-lab-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mqtt-lab-flow {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .mqtt-lab-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mqtt-lab-activate {
+    width: 100%;
+  }
+
   .project-large {
     grid-column: auto;
     grid-template-columns: 1fr;
@@ -2991,6 +3538,28 @@ a:focus-visible {
     align-items: flex-start;
     flex-direction: column;
     gap: 12px;
+  }
+
+  .mqtt-lab-workbench {
+    padding: 15px;
+  }
+
+  .mqtt-lab-form-grid,
+  .mqtt-lab-configuration {
+    grid-template-columns: 1fr;
+  }
+
+  .mqtt-lab-field-full {
+    grid-column: auto;
+  }
+
+  .mqtt-lab-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mqtt-lab-hint {
+    text-align: left;
   }
 }
 
