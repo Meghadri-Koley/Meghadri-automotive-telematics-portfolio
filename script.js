@@ -756,6 +756,8 @@
     }
 
     const oldAccent = selectedAccent;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
 
     accentChanging = true;
     document.documentElement.classList.add("lock-scroll");
@@ -789,7 +791,16 @@
         transitionLabel.textContent =
           "MK AUTOMOTIVE SYSTEMS · INITIALISING";
       }
-      accentChanging = false;
+
+      const restoreScrollTimer = window.setTimeout(() => {
+        const rootStyle = document.documentElement.style;
+        const previousScrollBehavior = rootStyle.scrollBehavior;
+        rootStyle.scrollBehavior = "auto";
+        window.scrollTo(scrollX, scrollY);
+        rootStyle.scrollBehavior = previousScrollBehavior;
+        accentChanging = false;
+      }, 150);
+      transitionTimers.push(restoreScrollTimer);
     }, ACCENT_TRANSITION_DURATION);
 
     transitionTimers.push(finishTimer);

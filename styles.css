@@ -3645,9 +3645,14 @@ html:has(body[data-stage="bootup"]) {
 }
 
 html.lock-scroll,
-body[data-stage="configuration"],
-body[data-stage="bootup"],
 body.lock-scroll {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+body[data-stage="configuration"],
+body[data-stage="bootup"] {
   overflow: hidden !important;
   height: 100%;
   overscroll-behavior: none;
